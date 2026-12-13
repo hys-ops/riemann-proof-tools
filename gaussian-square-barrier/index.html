@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gaussian Square Barrier</title>
+<meta name="description" content="A Lean-verified square obstruction for odd-multiple coordinate quotients of powers of Gaussian primes, discovered in a perfect cuboid investigation.">
+<link rel="stylesheet" href="https://ai-proof-research.noblemink64.chatgpt.site/paper-cards.css">
+<style>
+:root{color-scheme:light;--ink:#222521;--muted:#4d564d;--rule:#bfc8bc;--green:#334e3d;--paper:#fbfaf5}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.04rem/1.67 Georgia,serif}
+main{width:min(100% - 2.2rem,47rem);margin:0 auto;padding:2.35rem 0 4rem;overflow-wrap:break-word}
+nav,.kicker,.opening-kicker,footer,.jump,.eq-name{font-family:system-ui,sans-serif}
+nav{font-size:.82rem;color:var(--muted)} a{color:#284735;text-decoration-thickness:.08em;text-underline-offset:.19em}
+a:focus-visible{outline:2px solid #365d44;outline-offset:3px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2.4rem,7.6vw,4rem);font-weight:500;margin:.16em 0 .28em;letter-spacing:-.042em}
+h2{font-size:clamp(1.55rem,4.8vw,2rem);font-weight:500;margin:0 0 .5rem}h3{font-size:1.25rem;margin:1.4rem 0 .48rem}
+p{margin:.55em 0 1em}.kicker{font-size:.77rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-top:1.68rem}
+.lede{font-size:clamp(1.09rem,3vw,1.28rem);max-width:41rem;line-height:1.55}
+section.content{border-top:1px solid var(--rule);margin-top:1.95rem;padding-top:1.1rem}
+.paper-opening-equation{margin:1.35rem 0 1rem;padding:clamp(.72rem,2.6vw,1.05rem);background:#f0f2e9;border:1px solid #829382;border-inline-start:3px solid #4a634e;container-type:inline-size}
+.opening-kicker{display:block;margin:0 0 .65rem;font-size:.84rem;color:var(--green)}
+.eq-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.55rem}
+.eq-cell{display:grid;place-content:center;text-align:center;background:#fdfcf7;border:1px solid var(--rule);min-width:0;padding:.6rem .35rem}
+.eq-name{font-size:.82rem;font-weight:650;color:var(--green);margin-bottom:.4rem}
+.opening-formula{font-size:clamp(1.02rem,3.8vw,1.48rem);line-height:1.35}.opening-formula math{font-size:inherit}
+.eq-symbol{place-self:center;font-size:1.35rem;color:var(--green)} .opening-caption{margin:.65rem 0 0;color:var(--muted);font-size:.94rem}
+.setup{font-size:1.13rem}.jump{font-size:.87rem;display:flex;gap:.45rem 1.2rem;flex-wrap:wrap;margin:1rem 0}
+.proof-steps{padding-inline-start:1.35rem}.proof-steps li{margin:.5rem 0}
+.proof-text{font-size:1rem}.proof-text li{margin:.44em 0}.proof-text pre{white-space:pre-wrap}.proof-text math[display="block"]{display:block;max-width:100%;overflow-x:auto;padding:.25rem 0}.proof-text .proof{margin:1rem 0}.proof-text .lemma{padding:.65rem .8rem;border-inline-start:2px solid var(--rule);background:#f4f4ec}
+footer{margin-top:2rem;font-size:.8rem;color:var(--muted)}
+@container(max-width:24rem){.eq-row{grid-template-columns:1fr;gap:.35rem}.eq-symbol{line-height:1}}
+</style></head>
+<body><main>
+<header>
+<nav aria-label="Research path"><a href="https://ai-proof-research.noblemink64.chatgpt.site/#proofs">Research index</a> / Proof rewriting &amp; number theory</nav>
+<p class="kicker">Number theory · Lean-verified theorem</p>
+<h1>The Gaussian Square Barrier</h1>
+<p class="lede">An obstruction found while studying perfect cuboids: at an odd multiple of an exponent, neither coordinate quotient of a Gaussian prime power can be a square.</p>
+<p class="setup" id="statement">Let <i>π</i> be a Gaussian integer of rational prime norm <i>p</i> ≡ 1 (mod 4). Write <i>P</i><sub>j</sub> + <i>iA</i><sub>j</sub> = <i>π</i><sup>2<i>j</i></sup>.</p>
+<section class="paper-opening-equation" id="key-result" aria-label="Key result: neither absolute coordinate quotient is a square">
+<strong class="opening-kicker">Key result · all <i>s</i> ≥ 1 and odd <i>n</i> &gt; 1</strong>
+<div class="eq-row">
+<div class="eq-cell"><span class="eq-name">Real coordinate</span><div class="opening-formula"><math aria-label="Absolute value of P sub s n divided by P sub s"><mo>|</mo><mfrac><msub><mi>P</mi><mrow><mi>s</mi><mi>n</mi></mrow></msub><msub><mi>P</mi><mi>s</mi></msub></mfrac><mo>|</mo></math><br><small>Not an integer square</small></div></div>
+<span class="eq-symbol" aria-label="and">∧</span>
+<div class="eq-cell"><span class="eq-name">Imaginary coordinate</span><div class="opening-formula"><math aria-label="Absolute value of A sub s n divided by A sub s"><mo>|</mo><mfrac><msub><mi>A</mi><mrow><mi>s</mi><mi>n</mi></mrow></msub><msub><mi>A</mi><mi>s</mi></msub></mfrac><mo>|</mo></math><br><small>Not an integer square</small></div></div>
+</div><p class="opening-caption">Both denominators are nonzero; both quotients are integers by the binomial expansion.</p>
+</section>
+<nav class="jump" aria-label="Paper sections"><a href="Gaussian_Square_Barrier.pdf#theorem.1"><strong>Read the paper (PDF)</strong></a><a href="#proof">Proof on this page</a><a href="Gaussian_Square_Barrier_Lean.zip" download>Download Lean source</a><a href="verification.log">Read the verification log</a></nav>
+</header>
+<section class="content" id="origin"><h2>Where the tool came from</h2>
+<p>In an investigation of perfect cuboids, the remaining candidates in a prime-power case forced a quotient of two coordinates from the same Gaussian power sequence to be a square. The useful question was whether such a square could occur at all. The answer is a standalone obstruction about Gaussian powers: the theorem and its proof no longer assume any cuboid conditions.</p>
+</section>
+<section class="content" id="proof"><h2>Proof</h2>
+<ol class="proof-steps"><li>A square quotient forces two elements of equal prime-power norm in an imaginary quadratic order to have the same real part up to sign.</li><li>A congruence fixes the sign, giving <i>T</i><sub>n</sub>(1 − 2<i>t</i>) + 2|<i>T</i><sub>n</sub>(<i>t</i>)| = 1 at a rational <i>t</i> with odd denominator.</li><li>The 2-adic expansions at 0 and 1 exclude both choices of sign.</li></ol>
+<div class="proof-text">
+<h3 id="alignment-in-a-quadratic-order">Alignment in a quadratic
+order</h3>
+<div id="lem:align" class="lemma">
+<p><strong>Lemma 1</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+be an odd prime,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D&gt;1</annotation></semantics></math>
+an integer, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math>.
+If
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mi>D</mi><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><mi>D</mi><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>∤</mo><mi>a</mi><mi>d</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">a^2+Db^2=c^2+Dd^2=p^k,\qquad p\nmid ad,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>±</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">a=\pm c</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(ad-bc)(ad+bc)</annotation></semantics></math>
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p^k(d^2-b^2)</annotation></semantics></math>.
+The two factors cannot both be divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+since their sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">2ad</annotation></semantics></math>.
+Replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">-b</annotation></semantics></math>
+if necessary, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>k</mi></msup><mo>∣</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">p^k\mid ad-bc</annotation></semantics></math>.
+The equality
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>c</mi><mo>+</mo><mi>D</mi><mi>b</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><msup><mi>p</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">d(ac+Dbd)=c(ad-bc)+bp^k</annotation></semantics></math>
+then gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>k</mi></msup><mo>∣</mo><mi>a</mi><mi>c</mi><mo>+</mo><mi>D</mi><mi>b</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">p^k\mid ac+Dbd</annotation></semantics></math>.
+The norm identity
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>c</mi><mo>+</mo><mi>D</mi><mi>b</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>D</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>p</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(ac+Dbd)^2+D(ad-bc)^2=p^{2k}</annotation></semantics></math>
+shows that the integer quotients by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mi>k</mi></msup><annotation encoding="application/x-tex">p^k</annotation></semantics></math>
+have squares summing to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+with weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">1,D</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D&gt;1</annotation></semantics></math>,
+the second quotient is zero and the first is a sign
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">e\in\{1,-1\}</annotation></semantics></math>.
+Now
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>c</mi><mo>+</mo><mi>D</mi><mi>b</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>D</mi><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>p</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">c(ac+Dbd)+Dd(ad-bc)=ap^k</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>e</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">a=ec</annotation></semantics></math>. ◻</p>
+</div>
+<h3 id="chebyshev-noncoincidence">Chebyshev noncoincidence</h3>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math>
+for the Chebyshev polynomial of the first kind. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">v=v_2</annotation></semantics></math>
+be the two-adic valuation on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℚ</mi><annotation encoding="application/x-tex">\mathbb Q</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">v(0)=+\infty</annotation></semantics></math>.</p>
+<div id="lem:cheb" class="lemma">
+<p><strong>Lemma 2</strong>. <em>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;t&lt;1</annotation></semantics></math>
+is rational with odd denominator and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>
+is odd, then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>ε</mi><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>1</mn><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">T_n(1-2t)+2\varepsilon T_n(t)\ne1
+ \qquad(\varepsilon\in\{1,-1\}).</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">B=v(n^2-1)\ge3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>T</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_j(a)=T_n^{(j)}(a)</annotation></semantics></math>.
+We use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(j!)\le j-1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j\ge1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d_1(1)=n^2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>±</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">d_1(0)=\pm n</annotation></semantics></math>.
+The differential equation for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math>,
+differentiated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+times at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+gives respectively
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>d</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><msup><mi>j</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mrow><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><msup><mi>j</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(2j+1)d_{j+1}(1)=(n^2-j^2)d_j(1),\qquad
+ d_{j+2}(0)=-(n^2-j^2)d_j(0).</annotation></semantics></math> Together
+with oddness these imply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">v(d_j(a))\ge B</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=0,1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j\ge2</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">v(d_2(1))=B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>B</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(d_j(1))\ge B+1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">j\ge4</annotation></semantics></math>.
+In the last bound, the recurrence at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=3</annotation></semantics></math>
+supplies an even factor.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(t)\ge1</annotation></semantics></math>,
+the expression minus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+has zero constant term in its expansion in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+After dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+its linear contribution is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mi>ε</mi><msub><mi>d</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-2(n^2-\varepsilon d_1(0))</annotation></semantics></math>,
+nonzero and of valuation at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">v(n-1)+v(n+1)=B</annotation></semantics></math>
+and both summands are positive. Its
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+contribution after division,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j\ge2</annotation></semantics></math>,
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>ε</mi><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>j</mi><mi>!</mi></mrow></mfrac><mspace width="0.167em"></mspace><msup><mi>t</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{(-2)^j d_j(1)+2\varepsilon d_j(0)}{j!}\,t^{j-1},</annotation></semantics></math>
+of valuation at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B+1</annotation></semantics></math>.
+The term of smallest valuation cannot cancel.</p>
+<p>Otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=1-t\ne0</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(x)\ge1</annotation></semantics></math>.
+By oddness, vanishing is equivalent to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>ε</mi><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">T_n(1-2x)-2\varepsilon T_n(1-x)+1=0 .</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\varepsilon=-1</annotation></semantics></math>
+its constant is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>,
+of valuation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>;
+the linear term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">-4n^2x</annotation></semantics></math>
+and all terms of degree at least two have valuation at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+by the derivative bounds. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\varepsilon=1</annotation></semantics></math>
+the constant and linear terms vanish. After division by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>,
+the constant is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_2(1)</annotation></semantics></math>,
+of valuation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+The cubic contribution before division is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>d</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">-d_3(1)x^3</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">j\ge4</annotation></semantics></math>
+the remaining contribution after division is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><mo>−</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>j</mi><mi>!</mi></mrow></mfrac><mspace width="0.167em"></mspace><msup><mi>x</mi><mrow><mi>j</mi><mo>−</mo><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{((-2)^j-2(-1)^j)d_j(1)}{j!}\,x^{j-2}.</annotation></semantics></math>
+Its valuation is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>B</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1+(B+1)-(j-1)+(j-2)=B+1</annotation></semantics></math>,
+and the divided cubic term also has valuation at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B+1</annotation></semantics></math>.
+Hence cancellation is impossible here as well. ◻</p>
+</div>
+<h3 id="proof-of-theorem-thmbarrier">Proof of Theorem <a
+href="#statement" data-reference-type="ref"
+data-reference="thm:barrier">1</a></h3>
+<div class="proof">
+<p><em>Proof.</em> The two Gaussian prime factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>,</mo><mover><mi>π</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\pi,\bar\pi</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+are nonassociate. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+divides a coordinate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mi>j</mi></msup><annotation encoding="application/x-tex">\pi^j</annotation></semantics></math>,
+the norm equation modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+to divide the other coordinate. This would make
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>π</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\pi</annotation></semantics></math>
+divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mi>j</mi></msup><annotation encoding="application/x-tex">\pi^j</annotation></semantics></math>,
+a contradiction. Thus all the coordinates being used are nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-units.
+In the binomial expansion of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>s</mi></msub><mo>+</mo><mi>i</mi><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><annotation encoding="application/x-tex">(P_s+iA_s)^n</annotation></semantics></math>,
+every real term contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>s</mi></msub><annotation encoding="application/x-tex">P_s</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is odd, and every imaginary term contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>s</mi></msub><annotation encoding="application/x-tex">A_s</annotation></semantics></math>.
+This proves integrality.</p>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msup><mi>π</mi><mi>s</mi></msup><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">W=\pi^s=a+ib</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msup><mi>p</mi><mi>s</mi></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H=p^s=a^2+b^2</annotation></semantics></math>.
+To treat the real coordinate let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>W</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z=W^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C=2</annotation></semantics></math>;
+to treat the imaginary coordinate let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mi>i</mi><msup><mi>W</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z=-iW^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C=1</annotation></semantics></math>.
+In both cases put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo>Re</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">u=|\operatorname{Re}z|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">U=|\operatorname{Re}(z^n)|</annotation></semantics></math>.
+Oddness makes the rotated chart read the absolute imaginary coordinate
+at both indices. The norm of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mn>2</mn></msup><annotation encoding="application/x-tex">H^2</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>−</mo><mi>u</mi><mo>=</mo><mi>C</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>H</mi><mi>n</mi></msup><mo>−</mo><mi>U</mi><mo>=</mo><mi>C</mi><msubsup><mi>w</mi><mn>0</mn><mn>2</mn></msubsup><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">for some </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub><mo>∈</mo><mi>ℤ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">H-u=Cv_0^2,\qquad H^n-U=Cw_0^2
+ \qquad\text{for some }v_0,w_0\in\mathbb Z.</annotation></semantics></math>
+Indeed for a Gaussian integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a+ib</annotation></semantics></math>
+the respective gaps are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\min(a^2,b^2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(|a|-|b|)^2</annotation></semantics></math>;
+the second formula in each chart applies to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mi>n</mi></msup><annotation encoding="application/x-tex">W^n</annotation></semantics></math>.
+We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>&lt;</mo><mi>u</mi><mo>&lt;</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">2&lt;u&lt;H</annotation></semantics></math>:
+both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+are nonzero, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≠</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|a|\ne|b|</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+is odd. In the real chart
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|a^2-b^2|=(|a|+|b|)\big||a|-|b|\big|\ge3</annotation></semantics></math>;
+in the imaginary chart
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2|ab|\ge4</annotation></semantics></math>.
+Both gaps are positive since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ab\ne0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≠</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|a|\ne|b|</annotation></semantics></math>.</p>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>u</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U=um^2</annotation></semantics></math>
+for an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℤ</mi><mrow><mo stretchy="true" form="prefix">[</mo><msqrt><mrow><mi>−</mi><mi>D</mi></mrow></msqrt><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb Z[\sqrt{-D}]</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>C</mi><mi>u</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=Cu&gt;1</annotation></semantics></math>,
+compare the two elements
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mi>n</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo>+</mo><mi>Y</mi><msqrt><mrow><mi>−</mi><mi>D</mi></mrow></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>g</mi><mo>=</mo><mi>H</mi><mo>−</mo><mn>2</mn><mi>u</mi><mo>+</mo><mn>2</mn><msub><mi>v</mi><mn>0</mn></msub><msqrt><mrow><mi>−</mi><mi>D</mi></mrow></msqrt><mo>,</mo><mspace width="1.0em"></mspace><mi>V</mi><mo>=</mo><msup><mi>H</mi><mi>n</mi></msup><mo>−</mo><mn>2</mn><mi>U</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>Y</mi><mo>=</mo><mn>2</mn><mi>m</mi><msub><mi>w</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">g^n,\qquad V+Y\sqrt{-D},\qquad
+ g=H-2u+2v_0\sqrt{-D},\quad
+ V=H^n-2U,\quad Y=2mw_0.</annotation></semantics></math> Their norms are
+both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup><annotation encoding="application/x-tex">H^{2n}</annotation></semantics></math>,
+by the gap equations. The real part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mi>n</mi></msup><annotation encoding="application/x-tex">g^n</annotation></semantics></math>
+is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-unit:
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+the norm of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+is zero, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mo>Re</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g^2=2(\operatorname{Re}g)g</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>g</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>Re</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Re}(g^n)=2^{n-1}(\operatorname{Re}g)^n\bmod p</annotation></semantics></math>
+is nonzero. Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-unit
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is one; the norm equation then shows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∤</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">p\nmid Y</annotation></semantics></math>.
+Lemma <a href="#lem:align" data-reference-type="ref"
+data-reference="lem:align">1</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>g</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>±</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\operatorname{Re}(g^n)=\pm V</annotation></semantics></math>.
+Modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+both real parts are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mi>n</mi></msup><annotation encoding="application/x-tex">H^n</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is a multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>u</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U=um^2</annotation></semantics></math>.
+A negative sign would imply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∣</mo><mn>2</mn><msup><mi>H</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">u\mid2H^n</annotation></semantics></math>,
+impossible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">u&gt;2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(u,H)=1</annotation></semantics></math>.
+Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>g</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">\operatorname{Re}(g^n)=V</annotation></semantics></math>.</p>
+<p>For any element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+of norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mn>2</mn></msup><annotation encoding="application/x-tex">H^2</annotation></semantics></math>
+in these orders,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>H</mi><mi>n</mi></msup><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Re}(h^n)=H^n T_n(\operatorname{Re}(h)/H)</annotation></semantics></math>
+by the quadratic recurrence. Applying this to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+and using oddness of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math>,
+yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>U</mi><mi>/</mi><msup><mi>H</mi><mi>n</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mi>/</mi><msup><mi>H</mi><mi>n</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mi>u</mi><mi>/</mi><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T_n(1-2t)=1-2U/H^n,\qquad U/H^n=|T_n(t)|,\qquad t=u/H .</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+has odd denominator and lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>,
+Lemma <a href="#lem:cheb" data-reference-type="ref"
+data-reference="lem:cheb">2</a> gives a contradiction for either sign of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_n(t)</annotation></semantics></math>.
+This proves the assertion in both charts. ◻</p>
+</div>
+
+</div></section>
+<section class="content" id="lean"><h2>Formal verification</h2><p>The included Lean 4.33.1 archive checks both literal quotients for every stated index. The theorem as stated is <code>GaussianBarrier.gaussian_square_barrier_rational</code>; the archived rebuild log records the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. This verification is for the square barrier, not for the perfect cuboid problem.</p></section>
+<footer><a href="https://ai-proof-research.noblemink64.chatgpt.site/#proofs">Back to the research index</a></footer>
+</main></body></html>

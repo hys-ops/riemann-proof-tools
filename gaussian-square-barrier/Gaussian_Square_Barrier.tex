@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\hypersetup{pdftitle={The Gaussian Square Barrier},pdfauthor={hys-ops}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{\bfseries The Gaussian Square Barrier\\[4pt]\large A two-adic obstruction for Gaussian prime powers}
+\author{hys-ops}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\pi\) be a Gaussian integer of rational prime norm \(p\equiv1\pmod4\).
+For positive \(s\) and odd \(n>1\), neither absolute coordinate quotient of
+\(\pi^{2sn}\) by \(\pi^{2s}\) is an integer square. A square would align two
+elements of the same prime-power norm in an imaginary quadratic order and
+force a Chebyshev identity at a rational point with odd denominator. Two-adic
+estimates at \(0\) and \(1\) exclude that identity. The theorem is formalized
+in Lean.
+\end{abstract}
+
+\section{Statement and origin}
+This obstruction emerged in the study of perfect cuboids. In a remaining
+prime-power case, the cuboid conditions forced two terms from the same
+Gaussian coordinate sequence to have a square quotient. Isolating that
+condition gives a theorem which takes no cuboid data as input.
+
+\begin{theorem}[Gaussian square barrier]\label{thm:barrier}
+Let \(\pi\in\Z[i]\) have rational prime norm \(p\equiv1\pmod 4\) and write
+\(P_j+iA_j=\pi^{2j}\) for \(j\ge1\). Then for all integers \(s\ge1\) and
+odd \(n>1\),
+\[
+ \left|\frac{P_{sn}}{P_s}\right|\notin\{m^2:m\in\Z\}
+ \qquad\text{and}\qquad
+ \left|\frac{A_{sn}}{A_s}\right|\notin\{m^2:m\in\Z\}.
+\]
+The denominators are nonzero and both quotients are integers.
+\end{theorem}
+
+The fixed index \(n=9\) overlaps with the classification of square terms
+\(U_9(P,Q)\) by Bremner and Tzanakis~\cite{bt}. With \(H=p^s\), the
+quotients at that index are \(U_9(2P_s,H^2)\) and \(U_9(-2A_s,H^2)\) in
+the imaginary and real coordinates, respectively, using
+\(U_0=0,\ U_1=1,\ U_{j+2}=P U_{j+1}-Q U_j\).
+The parameters are coprime, \(H^2>1\), and both quotients are \(1\bmod 8\)
+(after normalizing the real part of \(\pi\) to be odd by a unit, if needed).
+Thus an absolute square is a positive square in this comparison. The argument
+below treats both coordinates and all odd \(n>1\) at once.
+
+\section{Alignment in a quadratic order}
+\begin{lemma}\label{lem:align}
+Let \(p\) be an odd prime, \(D>1\) an integer, and \(k\ge1\).
+If
+\[
+ a^2+Db^2=c^2+Dd^2=p^k,\qquad p\nmid ad,
+\]
+then \(a=\pm c\).
+\end{lemma}
+\begin{proof}
+The product \((ad-bc)(ad+bc)\) equals \(p^k(d^2-b^2)\). The two factors
+cannot both be divisible by \(p\), since their sum is \(2ad\). Replacing
+\(b\) by \(-b\) if necessary, we have \(p^k\mid ad-bc\). The equality
+\[
+ d(ac+Dbd)=c(ad-bc)+bp^k
+\]
+then gives \(p^k\mid ac+Dbd\). The norm identity
+\[
+ (ac+Dbd)^2+D(ad-bc)^2=p^{2k}
+\]
+shows that the integer quotients by \(p^k\) have squares summing to \(1\)
+with weights \(1,D\). Since \(D>1\), the second quotient is zero and the
+first is a sign \(e\in\{1,-1\}\). Now
+\(c(ac+Dbd)+Dd(ad-bc)=ap^k\), so \(a=ec\).
+\end{proof}
+
+\section{Chebyshev noncoincidence}
+Write \(T_n\) for the Chebyshev polynomial of the first kind. Let
+\(v=v_2\) be the two-adic valuation on \(\Q\), with \(v(0)=+\infty\).
+\begin{lemma}\label{lem:cheb}
+If \(0<t<1\) is rational with odd denominator and \(n>1\) is odd, then
+\[
+ T_n(1-2t)+2\varepsilon T_n(t)\ne1
+ \qquad(\varepsilon\in\{1,-1\}).
+\]
+\end{lemma}
+\begin{proof}
+Set \(B=v(n^2-1)\ge3\) and \(d_j(a)=T_n^{(j)}(a)\). We use
+\(v(j!)\le j-1\) for \(j\ge1\), \(d_1(1)=n^2\), and \(d_1(0)=\pm n\).
+The differential equation for \(T_n\), differentiated \(j\) times at
+\(1\) and \(0\), gives respectively
+\[
+ (2j+1)d_{j+1}(1)=(n^2-j^2)d_j(1),\qquad
+ d_{j+2}(0)=-(n^2-j^2)d_j(0).
+\]
+Together with oddness these imply \(v(d_j(a))\ge B\) for \(a=0,1\) and
+\(j\ge2\), with \(v(d_2(1))=B\) and \(v(d_j(1))\ge B+1\) for \(j\ge4\).
+In the last bound, the recurrence at \(j=3\) supplies an even factor.
+
+If \(v(t)\ge1\), the expression minus \(1\) has zero constant term in
+its expansion in \(t\). After dividing by \(t\), its linear contribution
+is \(-2(n^2-\varepsilon d_1(0))\), nonzero and of valuation at most \(B\),
+because \(v(n-1)+v(n+1)=B\) and both summands are positive. Its
+degree-\(j\) contribution after division, \(j\ge2\), is
+\[
+ \frac{(-2)^j d_j(1)+2\varepsilon d_j(0)}{j!}\,t^{j-1},
+\]
+of valuation at least \(B+1\). The term of smallest valuation cannot cancel.
+
+Otherwise \(x=1-t\ne0\) satisfies \(v(x)\ge1\). By oddness, vanishing
+is equivalent to
+\[
+ T_n(1-2x)-2\varepsilon T_n(1-x)+1=0 .
+\]
+For \(\varepsilon=-1\) its constant is \(4\), of valuation \(2\);
+the linear term \(-4n^2x\) and all terms of degree at least two
+have valuation at least \(3\) by the derivative bounds. For
+\(\varepsilon=1\) the constant and linear terms vanish. After division
+by \(x^2\), the constant is \(d_2(1)\), of valuation \(B\). The cubic
+contribution before division is \(-d_3(1)x^3\). For \(j\ge4\) the
+remaining contribution after division is
+\[
+ \frac{((-2)^j-2(-1)^j)d_j(1)}{j!}\,x^{j-2}.
+\]
+Its valuation is at least \(1+(B+1)-(j-1)+(j-2)=B+1\), and the divided
+cubic term also has valuation at least \(B+1\). Hence cancellation is
+impossible here as well.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:barrier}}
+\begin{proof}
+The two Gaussian prime factors \(\pi,\bar\pi\) of \(p\) are
+nonassociate. If \(p\) divides a coordinate of \(\pi^j\), the norm
+equation modulo \(p\) forces \(p\) to divide the other coordinate.
+This would make \(\bar\pi\) divide \(\pi^j\), a contradiction. Thus all
+the coordinates being used are nonzero \(p\)-units. In the binomial
+expansion of \((P_s+iA_s)^n\), every real term contains \(P_s\), since \(n\)
+is odd, and every imaginary term contains \(A_s\). This proves integrality.
+
+Set \(W=\pi^s=a+ib\), \(H=p^s=a^2+b^2\). To treat the real
+coordinate let \(z=W^2\) and \(C=2\); to treat the imaginary coordinate
+let \(z=-iW^2\) and \(C=1\). In both cases put
+\(u=|\Rea z|\) and \(U=|\Rea(z^n)|\).
+Oddness makes the rotated chart read the absolute imaginary
+coordinate at both indices. The norm of \(z\) is \(H^2\), and
+\[
+ H-u=Cv_0^2,\qquad H^n-U=Cw_0^2
+ \qquad\text{for some }v_0,w_0\in\Z.
+\]
+Indeed for a Gaussian integer \(a+ib\) the respective gaps are
+\(2\min(a^2,b^2)\) and \((|a|-|b|)^2\); the second formula in each
+chart applies to \(W^n\). We have \(2<u<H\): both \(a,b\) are nonzero,
+and \(|a|\ne|b|\) since \(H\) is odd. In the real chart
+\(|a^2-b^2|=(|a|+|b|)\big||a|-|b|\big|\ge3\); in the imaginary chart
+\(2|ab|\ge4\). Both gaps are positive since \(ab\ne0\) and \(|a|\ne|b|\).
+
+Suppose \(U=um^2\) for an integer \(m\).
+In \(\Z[\sqrt{-D}]\), where \(D=Cu>1\), compare the two elements
+\[
+ g^n,\qquad V+Y\sqrt{-D},\qquad
+ g=H-2u+2v_0\sqrt{-D},\quad
+ V=H^n-2U,\quad Y=2mw_0.
+\]
+Their norms are both \(H^{2n}\), by the gap equations. The real part
+of \(g^n\) is a \(p\)-unit: modulo \(p\) the norm of \(g\) is zero,
+so \(g^2=2(\Rea g)g\), and
+\(\Rea(g^n)=2^{n-1}(\Rea g)^n\bmod p\) is nonzero.
+Also \(V\) is a \(p\)-unit because \(U\) is one; the norm equation then
+shows \(p\nmid Y\). Lemma~\ref{lem:align} gives \(\Rea(g^n)=\pm V\).
+Modulo \(u\), both real parts are \(H^n\), since \(D\) is a multiple
+of \(u\) and \(U=um^2\). A negative sign would imply
+\(u\mid2H^n\), impossible by \(u>2\) and \(\gcd(u,H)=1\).
+Consequently \(\Rea(g^n)=V\).
+
+For any element \(h\) of norm \(H^2\) in these orders,
+\(\Rea(h^n)=H^n T_n(\Rea(h)/H)\) by the quadratic recurrence.
+Applying this to \(g\) and \(z\), and using oddness of \(T_n\), yields
+\[
+ T_n(1-2t)=1-2U/H^n,\qquad U/H^n=|T_n(t)|,\qquad t=u/H .
+\]
+Since \(t\) has odd denominator and lies in \((0,1)\),
+Lemma~\ref{lem:cheb} gives a contradiction for either sign of \(T_n(t)\).
+This proves the assertion in both charts.
+\end{proof}
+
+\section{Formal verification and scope}
+The accompanying Lean source follows this proof route. The declarations
+\path{prime_power_real_alignment}, \path{coeff_align} and
+\path{chebyshev_odd_denominator} verify the main steps.
+\path{gaussian_square_barrier_rational} is the
+literal rational-quotient theorem (namespace \texttt{GaussianBarrier}); \path{exact_statement}
+also records the original real-odd, imaginary-even formulation.
+The archived Lean 4.33.1 rebuild log lists only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} as dependencies of
+these final theorems. The package includes the pinned mathlib revision and
+rebuild instructions. This is a standalone theorem, not a resolution of
+the perfect cuboid problem or a claim for general composite norms.
+AI tools assisted the proof exploration, formalization and exposition.
+
+\begin{thebibliography}{1}
+\bibitem{bt} A. Bremner and N. Tzanakis, \emph{Lucas sequences whose 12th or 9th term is a square}, \href{https://arxiv.org/abs/math/0405306}
+{arXiv:math/0405306} (2004), Theorem 1.
+\end{thebibliography}
+\end{document}

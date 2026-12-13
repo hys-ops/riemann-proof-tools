@@ -1,0 +1,41 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib revision: 0df444a360eaa60ab8c11dca51a86af692955474
+CHECK Alignment.lean
+'GaussianBarrier.prime_power_real_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Alignment: exit 0
+CHECK GaussianBase.lean
+'GaussianBarrier.coords_p_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianBarrier.lift_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianBase: exit 0
+CHECK GaussianPrime.lean
+'GaussianBarrier.gaussian_power_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianBarrier.rational_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianPrime: exit 0
+CHECK TwoAdicJets.lean
+TwoAdicJets: exit 0
+CHECK Series.lean
+Series: exit 0
+CHECK JetBounds.lean
+JetBounds: exit 0
+CHECK EvenCenter.lean
+'GaussianBarrier.even_center_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+EvenCenter: exit 0
+CHECK OddCenter.lean
+'GaussianBarrier.odd_center_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddCenter: exit 0
+CHECK DyadicRigidity.lean
+'GaussianBarrier.chebyshev_odd_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicRigidity: exit 0
+CHECK CoreReduction.lean
+'GaussianBarrier.normalized_cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianBarrier.coeff_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoreReduction: exit 0
+CHECK Charts.lean
+'GaussianBarrier.abs_cheb_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Charts: exit 0
+CHECK GaussianSquareBarrier.lean
+'GaussianBarrier.gaussian_square_barrier_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianBarrier.gaussian_square_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianBarrier.exact_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianSquareBarrier: exit 0
+All 12 modules checked.
