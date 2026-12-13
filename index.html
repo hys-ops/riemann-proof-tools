@@ -1,14 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reusable proof tools and their applications</title><link rel="stylesheet" href="style.css"><style id="opening-equation-style">
-.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.75rem clamp(.75rem,2vw,1.05rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f7f5ef;color:#252722;text-align:start}
-.paper-opening-equation .opening-kicker{display:block;font:650 .8rem/1.35 system-ui,sans-serif;letter-spacing:.025em;margin:0 0 .38rem;color:#3d4e40}
-.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.13rem,2.7vw,1.52rem)/1.42 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
-.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.44rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation{box-sizing:border-box;display:block;max-inline-size:48rem;margin:1.05rem 0 1.25rem;padding:.82rem clamp(.72rem,2vw,1.08rem);border:1px solid #d3cdbf;border-inline-start:3px solid #46584a;border-radius:0;background:#f6f4ed;color:#252722;text-align:start}
+.paper-opening-equation .opening-kicker{display:block;font:650 .88rem/1.35 system-ui,sans-serif;margin:0 0 .68rem;color:#36483b}
+.paper-opening-equation .opening-caption{font:400 .93rem/1.5 system-ui,sans-serif;margin:.62rem 0 0;max-inline-size:68ch;color:#45463e}
+.paper-opening-equation .eq-cell{min-inline-size:0;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;border:1px solid #b7bbae;background:#fdfcf8;padding:.62rem .32rem;text-align:center;color:#242823}
+.paper-opening-equation .eq-name{display:block;color:#3e5142;font:650 clamp(.69rem,2.7vw,.93rem)/1.22 system-ui,sans-serif;margin:0 .24rem .55rem;padding-bottom:.4rem;border-bottom:1px solid #d4d6cc}
+.paper-opening-equation .opening-formula{display:block;font:400 clamp(1.03rem,4.1vw,1.54rem)/1.43 'Cambria Math','STIX Two Math',Georgia,serif;overflow-wrap:anywhere;margin:0}
+.paper-opening-equation .eq-symbol{align-self:center;justify-self:center;margin:0;color:#3e5142;font:400 clamp(1.16rem,5vw,1.8rem)/1 'Cambria Math',Georgia,serif}
+.paper-opening-equation .eq-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(1.25rem,7vw,2.5rem) minmax(0,1fr);align-items:stretch}
+.paper-opening-equation .eq-center{display:grid;gap:.72rem}
+.paper-opening-equation .eq-emphasis{border-color:#748477;background:#e8ede5}
+.paper-opening-equation .eq-conclusion{width:min(100%,34rem);margin-inline:auto}
+.paper-opening-equation .eq-line{display:block}
+.paper-opening-equation .eq-small{font-size:.81em;color:#4f594e}
 .paper-opening-equation sub,.paper-opening-equation sup{line-height:0}
+@media(max-width:365px){.paper-opening-equation .opening-formula{font-size:1rem}.paper-opening-equation .eq-name{font-size:.69rem}}
 </style>
 </head><body><main class="wrap"><header><p class="eyebrow">Mathematical research notes</p><h1>Reusable proof tools and their applications</h1>
 <section class="paper-opening-equation" aria-label="One of the reusable identities">
 <strong class="opening-kicker">One of the reusable identities</strong>
-<div class="opening-formula">P(t) = tG′₊(t) − G(t)</div>
+<div class="eq-row"><div class="eq-cell"><span class="eq-name">Smoothed profile</span><div class="opening-formula">tG′₊(t) − G(t)</div></div><span class="eq-symbol" aria-label="equals">=</span><div class="eq-cell"><span class="eq-name">Cumulative signed weight</span><div class="opening-formula">P(t) = ∑<sub>s≤t</sub> w<sub>s</sub></div></div></div>
 <p class="opening-caption">A one-sided derivative removes the shared linear term and recovers the cumulative signed weights. This is one tool in the collection, not a common premise for every result.</p>
 </section>
 <p>Which steps in one proof can become tools for another? These notes trace several local arguments from the November 20 Lean release of the Riemann hypothesis and show how they were used in other problems, including equal power sums and copula rank correlation.</p><p>When this project began, the November 20 Lean release ran to roughly 17 million lines. A substantially shorter edition appeared on November 25. Our local comparisons use the original release as their baseline; the rest of these notes follows the tools into other problems.</p><p class="scope">The local proof comparisons concern a fixed source edition. The applications are separate mathematical results with their own stated hypotheses and verification. This project does not offer a new proof of the Riemann hypothesis or make priority claims for the underlying identities.</p></header>
