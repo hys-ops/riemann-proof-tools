@@ -1,0 +1,404 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1.02in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={No primitive perfect cuboid with body diagonal p\^{}e q},
+  pdfauthor={hys-ops},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{No primitive perfect cuboid with body diagonal \(p^e q\)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Gaussian coordinates, a square obstruction, and primitive
+divisors}
+\author{hys-ops}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textbf{Abstract.} If \(p,q\) are distinct rational primes and
+\(e\ge1\), no primitive perfect integer cuboid has body diagonal
+\(p^e q\). Three even lengths of a putative cuboid give a Pythagorean
+triple of normalized Gaussian sine coordinates. When every term carries
+the \(q\)-phase, an exact square quotient contradicts the Gaussian
+Square Barrier. In the other cases, a quotient could have at most one
+new prime divisor, whereas two Lucas or Lehmer carriers force at least
+two. No bound on \(p,q,e\) is imposed.
+
+\section{Statement and scope}\label{statement-and-scope}
+
+\textbf{Theorem.} Let \(p,q\) be distinct rational primes and \(e\ge1\).
+There is no positive primitive perfect integer cuboid with body diagonal
+\(D=p^e q\). Here ``perfect'' means that the three edges, three face
+diagonals, and the body diagonal are integers; ``primitive'' means that
+the three edges have greatest common divisor \(1\).
+
+Korec's \href{https://dml.cz/handle/10338.dmlcz/132903}{Theorem 5.1}
+excludes prime powers and the product \(pq\); in particular \(e=1\) is
+an old case. The
+\href{https://amral.evemisslab.com/en/research-packages/perfect-cuboid-pitc/}{AMRAL
+\(p^2q\) work} is a comparison for the next case. Its
+\href{https://amral.evemisslab.com/en/research-packages/pc-gsc/PC_GSC_03_Conjugate_Repair_P3Q_81_Remaining_20261123/}{\(p^3q\)
+report} explicitly gives a partial result. The present argument is
+uniform in \(e\); it does not assert literature priority for individual
+exponents. It does not treat arbitrary \(p^e q^f\) or settle the
+perfect-cuboid problem.
+
+\section{Gaussian normalization}\label{gaussian-normalization}
+
+If \(2\mid D\), the three edge squares sum to \(0\bmod 4\), so all edges
+are even. If a prime \(\ell\equiv3\bmod4\) divides \(D\), the equation
+\(X^2+Y^2=D^2\) for each edge and its opposite face diagonal implies
+that all edges are divisible by \(\ell\). Both are impossible. Exactly
+one edge is odd, since two odd edges would give a face diagonal square
+congruent to \(2\bmod4\).
+
+Choose Gaussian primes \(\pi,\rho\) of norms \(p,q\), each with odd real
+part and even imaginary part. Write \[
+ Z=\pi/\bar\pi=e^{i\alpha},\qquad W=\rho/\bar\rho=e^{i\beta},
+ \quad U=Z^2,\quad P_j+iA_j=\pi^{2j},\quad C+iB=\rho^2.
+\] The two even edges and their common face diagonal are the even legs
+of three right triangles whose hypotenuse is \(D\). Factoring each
+\(X+iY\), where \(X\) is odd and \(Y\) is even, shows that the three
+normalized even lengths have the form \[
+ |\sin(j\alpha+h\beta)|,\qquad 0\le j\le e,\quad h\in\{-1,0,1\}.
+\] Indeed, the total exponents of \(\pi,\bar\pi\) in \(X+iY\) are
+\(2e\), and those of \(\rho,\bar\rho\) are \(2\). Division by \(D\) and
+conjugation give the stated exponents. The unit is \(\pm1\) since the
+Gaussian products have odd real and even imaginary part.
+
+The unnormalized length is a \(p\)-unit just when \(j=e\), and a
+\(q\)-unit just when \(|h|=1\); at a split place the imaginary
+coordinate of a maximal term has exactly one surviving summand. At least
+two lengths are units for each prime. If both even edges were divisible
+by that prime, then so would be their common face and the odd edge. If
+just one even edge were divisible, the common face would be a unit. The
+three lengths are nonzero and distinct, since two equal legs would give
+an irrational face diagonal. The valuations at the split primes also
+show \(Z^jW^h\) is torsion only for \(j=h=0\).
+
+The Gaussian coordinates of each power of a single chosen prime are
+coprime: a common rational prime divisor would divide its norm and would
+require both conjugate Gaussian primes. If \(a+ib=\pi^j\) (or
+\(\rho^j\)), its odd half-factors \(a-b,a+b\) are relatively prime, as
+are \(a,b\); their absolute magnitudes are \(<\sqrt2\,|\pi^j|\) and
+\(<|\pi^j|\), respectively. For \(j>0\), \(P_j=(a-b)(a+b)\) has
+\(|P_j|>1\): if both odd factors had magnitude one, one Gaussian
+coordinate would vanish.
+
+We will use the following consequence of Fermat's square-area theorem.
+If \(j>0\) is even, \(P_j\) is not an absolute square. Indeed,
+\(P_j=P_{j/2}^2-A_{j/2}^2\equiv1\bmod8\), since the imaginary coordinate
+of \(\pi^{j}\) is divisible by \(4\). If \(P_j\) were an absolute
+square, it would therefore be a positive square. The three squares
+\(P_j,P_{j/2}^2,p^j\) would then form an arithmetic progression with
+nonzero square difference \(A_{j/2}^2\), making a rational right
+triangle of nonzero square area. Also, for any \(j>0\), \(|P_j|=q^2\)
+forces \(|A_j|=(q^4-1)/2\), because the coprime half-factors have
+magnitudes \(1,q^2\).
+
+\section{\texorpdfstring{Three maximal
+\(p\)-indices}{Three maximal p-indices}}\label{three-maximal-p-indices}
+
+Then the three angles are \(e\alpha,e\alpha+\beta,e\alpha-\beta\). If
+the first is the hypotenuse, the squared-length equation, with
+\(x=\sin(e\alpha)\) and \(y=\sin\beta\), is \[
+ x^2=2y^2(2x^2-1).
+\] The denominators are odd, so \(2x^2-1\) is a two-adic unit. The two
+sides have different parity of their two-adic valuations. If a mixed
+angle is the hypotenuse, the difference of the two mixed squares gives
+\(A_e q^2=\pm4P_e BC\). Since \(P_e,A_e\) are coprime and \(B,C\) are
+\(q\)-units, \(|P_e|=q^2\). This would give \(|A_e|=(q^4-1)/2\), whereas
+the equation gives \(|A_e|=4|BC|\le2q^2\). Since \(q\ge5\), this is
+impossible.
+
+Hence exactly two \(p\)-indices are maximal. There is at most one zero
+\(q\)-index. Conjugating the \(q\)-phase or normalizing the sign of a
+zero \(p\)-index gives precisely the following three cases: all terms
+carry the \(q\)-phase, the lower term does not, or one of the two high
+terms does not.
+
+\section{\texorpdfstring{All three terms carry the
+\(q\)-phase}{All three terms carry the q-phase}}\label{all-three-terms-carry-the-q-phase}
+
+The angles are \(e\alpha\pm\beta,k\alpha+\beta\), \(0\le k<e\). Put
+\(d=e-k\). If both high terms are legs, their squared sum equals the
+lower squared length and gives \[
+ P_{2e}\,\Re(\rho^4)=\big(p^d\Re(\pi^{2k}\rho^2)\big)^2 .
+\] If a high term is the hypotenuse, subtract the high squared lengths
+to get \[
+ A_{2e}\,\Im(\rho^4)=\pm\big(p^d\Im(\pi^{2k}\rho^2)\big)^2 .
+\] The sign is chosen by the position of the hypotenuse. These
+identities follow from the sum and difference formulas for the two
+squared sines.
+
+For \(k=0\), the first identity becomes \(P_{2e}(C^2-B^2)=p^{2e}C^2\).
+Coprimality of \(C^2-B^2\) and \(C\), and the fact that \(P_{2e}\) is a
+\(p\)-unit, give \(|C^2-B^2|=p^{2e}\). It is \(1\bmod8\), so it is
+positive; \(C^2-B^2,C^2,q^2\) would again be three squares in arithmetic
+progression with nonzero square difference \(B^2\). In the second
+identity, cancellation gives \(2A_{2e}CB=\pm p^{2e}B^2\), whence
+\(|C|=p^{2e}\). The coprime half-factors of \(\rho\) give
+\(|B|=(p^{4e}-1)/2>2p^{2e}\), but the identity gives
+\(|B|=2|A_{2e}|<2p^{2e}\).
+
+For \(k>0\), put \(L=2e,\ J=-2k,\ s=\gcd(L,|J|)=2\gcd(e,k)\), and
+\(n=L/s>1\). In the cosine and sine identities respectively take
+\(T=P,A\) and \(\chi=-1,1\); write \(D_0\) for the coordinate of
+\(\rho^4\) and \(E_0\) for the matching coordinate of
+\(\pi^{2k}\rho^2\). Let \(X=U^kW^2,\ Y=W^4\); then \(Y=U^JX^2\). At any
+prime away from \(2,p,q\), \(X,Y,U\) are units. The valuations of
+\(T_L,D_0,E_0\) are those of \(U^L-\chi,Y-\chi,X-\chi\), respectively.
+This comes from dividing each Gaussian coordinate by its unit conjugate
+term. Also \(D_0,E_0\) are \(q\)-units, so \(T_L\) is a \(q\)-unit.
+
+If a prime outside \(2,p,q\) divides both \(T_L,D_0\), it divides
+\(E_0\) by the square identity. Therefore \(U^L=U^J=\chi\) in its
+residue field. For \(\chi=1\), Bézout gives \(U^s=1\). For \(\chi=-1\),
+both reduced exponents \(L/s,J/s\) must be odd or no such prime exists,
+by raising the two congruences to the opposite reduced exponents. When
+both are odd, the Bézout coefficients sum to an odd integer, so
+\(U^s=-1\). In the cosine case, unequal parity would therefore make
+\(|P_L|\) a square, since \(P_L\) is an odd \(p,q\)-unit and its other
+valuations are even. This contradicts the even-index observation. In the
+sine case, if \(n\) were even then \(P_{L/2}\mid A_L\), but no prime
+outside \(2,p,q\) dividing \(P_{L/2}\) could divide \(D_0\): a common
+prime would give \(U^s=1\) and \(U^{L/2}=-1\), though \(s\mid L/2\). The
+odd \(p,q\)-unit \(P_{L/2}\) would be an absolute square, again
+impossible since \(s\) and \(L/2\) are even. Thus \(n\) is odd in both
+cases.
+
+The factor \(T_s\) divides \(T_L\) by the odd-index sum or difference
+factorization. At a prime \(\ell\nmid2pq\) not dividing \(T_s\), the
+valuation of \(T_L\) is even by the preceding common-prime calculation.
+At a prime \(\ell\mid T_s\) put \(\mu=v_\ell(T_s)>0,\ \nu=v_\ell(n)\).
+All valuations can be taken at a Gaussian place above \(\ell\),
+normalized by \(v_\ell(\ell)=1\). The lifting-the-exponent identity
+gives \(v_\ell(T_L)=\mu+\nu\). If \(\nu=0\), there is no remaining
+exponent in the quotient. If \(\nu>0\), then \(\ell\nmid J/s\) and
+\(v_\ell(U^J-\chi)=\mu\). Put \(z=v_\ell(D_0)=v_\ell(Y-\chi)\). As
+\(X\equiv\chi\) at this place, \(v_\ell(X^2-1)=v_\ell(X-\chi)\). If
+\(z\ne\mu\), \(Y-U^J=U^J(X^2-1)\) has valuation \(\min(z,\mu)\). The
+square identity would imply \[
+ \mu+\nu+z=2\min(z,\mu),
+\] which is impossible. Thus \(z=\mu\), and the same square identity
+makes \(\nu\) even. The quotient is a \(p,q\)-unit, and is odd: this is
+immediate in cosine, and in sine the odd-index quotient reduces to
+\(1\bmod2\) by the difference factorization. Consequently \(|T_L/T_s|\)
+is an integer square, contradicting the
+\href{https://hys-ops.github.io/riemann-proof-tools/gaussian-square-barrier/}{Gaussian
+Square Barrier}.
+
+\section{\texorpdfstring{The lower term has zero
+\(q\)-index}{The lower term has zero q-index}}\label{the-lower-term-has-zero-q-index}
+
+The angles are \(e\alpha\pm\beta,k\alpha\), \(0<k<e\); let \(d=e-k\),
+\(g=\gcd(e,k)\). The same sum and difference formulas now give \[
+ P_{2e}(C^2-B^2)=p^{2d}q^2P_k^2,\qquad
+ 2A_{2e}CB=\pm p^{2d}q^2A_k^2 ,
+\] in the two respective orientations, not simultaneously. Both bracket
+factors from \(\rho\) are \(q\)-units. Thus \(q^2\mid T_{2e}\), and all
+other odd primes dividing \(T_{2e}\) divide \(T_k\).
+
+In the cosine orientation a common odd prime requires \(U^{2e}=U^k=-1\)
+in its residue field. The two exponents must have the same two-adic
+valuation, so \(v_2(k)=v_2(e)+1\); otherwise \(|P_{2e}|\) would be a
+square, a contradiction. Now \(N=e/g\) is odd, and \(v_2(k/g)=1\). By
+Bézout the common odd primes divide \(P_{2g}\). Furthermore
+\(p^{2d}\mid C^2-B^2\) must divide one of the coprime odd factors
+\(C\pm B\), giving \(p^{2d}<\sqrt2 q\). Since \(q^2\mid P_{2e}\), its
+half-factors give \(q^2<\sqrt2\,p^e\). Thus \(p^{4d-e}<2\sqrt2<5\), so
+\(e\ge4d\). If \(N=5\), this forces \(d/g=1\) and \(k/g=4\),
+contradicting \(v_2(k/g)=1\). Hence \(N\ge7\).
+
+In the sine orientation \(p^{2d}\mid2CB\) must divide one of the four
+coprime-at-odd-primes half-factors \(u,v,u-v,u+v\) of \(\rho=u+iv\).
+Thus \(q>p^{4d}/2\). If \(v_2(k)<v_2(e)\), the odd factors
+\(P_e,P_{e/2}\) are coprime to one another and to \(A_k\), by the
+different two-parts of the order of \(U\). Each is a nonunit divisor of
+\(A_{2e}\), so both would need the single prime \(q\). If
+\(v_2(k)=v_2(e)\), the same order argument makes \(P_e\) coprime to
+\(A_k\), so its only possible prime is \(q\). But \(e/g\) is odd and
+\(P_g\mid P_e\), with \(1<|P_g|<p^g<q\). Therefore \(v_2(k)>v_2(e)\),
+and \(N=e/g\) is odd. The common odd primes now divide \(A_{2g}\) by
+Bézout. The sine half-factors give \(q^2<p^e\); combined with
+\(q>p^{4d}/2\) this implies \(e\ge8d\). In particular \(N\ge9\).
+
+Thus in either orientation, \(s=2g\), \(N\ge7\) is odd, and every prime
+divisor of the integer quotient \(|T_{sN}/T_s|\) that does not divide
+\(T_s\) must be \(q\). The quotient is odd by the odd-index
+factorization.
+
+\section{\texorpdfstring{One high term has zero
+\(q\)-index}{One high term has zero q-index}}\label{one-high-term-has-zero-q-index}
+
+The angles are \(e\alpha,e\alpha+\beta,k\alpha\pm\beta\), \(0\le k<e\).
+Write \(d=e-k\). At the \(p\)-place where \(Z\) has a pole, multiply the
+squared-length equation by \(Z^{-2e}\) and reduce modulo \(p^{2d}\).
+Only the leading terms from the two maximal \(p\)-indices survive,
+giving \(W^2\equiv\pm1\). Thus \(p^{2d}\) divides either \(B\) or \(C\),
+and the half-factors of \(\rho\) give \(q>p^{4d}/2\).
+
+Take \(L\) to be \(d\) for the same sign of the two \(q\)-phases, and
+\(e+k\) for opposite signs, choosing the same sign when \(k=0\). The sum
+and difference formulas for the two \(q\)-supported angles give \[
+ T_L D_0=\pm q^2T_e^2,
+\] where \(T=P\) for an unsupported hypotenuse and \(T=A\) for an
+unsupported leg. The factor \(D_0\) is the corresponding Gaussian
+coordinate of the phase sum or difference that retains \(2\beta\) (up to
+conjugation). Its Gaussian numerator and conjugate have opposite
+behavior at the split \(q\)-place, so \(q\nmid D_0\). Hence
+\(q^2\mid T_L\), and every other odd prime in \(T_L\) divides \(T_e\).
+The Gaussian half-factors give \(q^2<\sqrt2\,p^{L/2}\). For \(L=d\) this
+contradicts \(q>p^{4d}/2\). So \(k>0\), \(L=e+k\), and \[
+ p^{16d-L}<32.
+\] With \(g=\gcd(e,k)=\gcd(L,e)\), this implies \(N=L/g\ge14\) since
+\(p\ge5\).
+
+In cosine, unequal parity of \(L/g,e/g\) would make \(P_L,P_e\) coprime,
+by the order of \(U\). The integer \(P_L\) would have absolute value
+\(q^2\): it is an odd \(p\)-unit and \(q\) does not divide \(T_e\) in
+that coprime case, so the identity fixes its exact \(q\)-valuation at
+\(2\). Even \(L\) is impossible by Fermat. For odd \(L\), the nonunit
+\(P_g\mid P_L\) has magnitude \(<p^g<q\), impossible. Thus both reduced
+indices are odd, and the common primes divide \(P_g\).
+
+In sine, if \(N\) is even then \(v_2(L)>v_2(e)\). The factor \(P_{L/2}\)
+would divide \(A_L\) but be coprime to \(A_e\), again by the two-part of
+the order of \(U\). It is an odd nonunit, and the square identity gives
+\(|P_{L/2}|=q^2\): all \(q\)-valuation of \(A_L\) is \(2\) if
+\(q\mid P_{L/2}\), because \(q\nmid A_e\). Moreover \(q\nmid A_{L/2}\)
+since the two Gaussian coordinates are coprime. If \(L/2\) is even,
+Fermat contradicts this square. If it is odd, \(g\mid L/2\) and
+\(P_g\mid P_{L/2}\) is a nonunit of magnitude \(<q\), also impossible.
+Therefore \(N\) is odd, and the common odd primes divide \(A_g\).
+
+In both orientations we have the same prime-support restriction as
+before, here with \(s=g\) and odd \(N\ge15\): every prime in
+\(|T_{sN}/T_s|\) outside the divisors of \(T_s\) must be \(q\).
+
+\section{Two primitive divisors, not
+one}\label{two-primitive-divisors-not-one}
+
+For any odd \(N\ge7\) in the last two cases, put \(w=a+ib=\pi^s\). We
+use
+\href{https://oskar-bordeaux.fr/handle/20.500.12278/166397}{Bilu--Hanrot--Voutier,
+Theorems 1.4 and C and Tables 1--2}. The ratio of the conjugate terms in
+the pairs below is not torsion, by its nonzero valuation at a split
+prime. The indicated traces (or squared traces) and norms are relatively
+prime.
+
+\textbf{Sine.} For the Lucas pair \((w,\bar w)\) the sequence is
+\(U_j(w,\bar w)=(w^j-\bar w^j)/(w-\bar w)\); the integer trace is
+\(2a\). Then \(A_{sN}/A_s=U_{2N}(w,\bar w)/U_2(w,\bar w)\). The Lucas
+terms at indices \(N\) and \(2N\) both have primitive divisors. For
+indices \(\le30\), the only relevant defective rows in Table 1 are
+\(7,13,18,30\), with trace of magnitude \(1\), not our even trace. The
+first primitive prime divides \(U_{2N}\) because \(U_N\mid U_{2N}\); the
+second is different by primitivity at \(2N\). Both avoid the
+discriminant \(-4b^2\) and the earlier term \(U_2=2a\), hence both
+survive in the quotient and are outside the divisors of \(A_s=2ab\).
+
+\textbf{Cosine.} Use the two Lehmer pairs
+\((\zeta_\pm w,\bar\zeta_\pm\bar w)\), where
+\(\zeta_\pm=(1\pm i)/\sqrt2\). Their squared traces are \(2(a\mp b)^2\),
+and their common product is \(p^s\); the discriminants are \(-4P_s^2\).
+If \(w^N=a_N+ib_N\), put \(c=\sqrt2\cos(N\pi/4)\) and
+\(f=\sqrt2\sin(N\pi/4)\), both signs. Their odd-index terms are \[
+ (cb_N+fa_N)/(b+a),\qquad (cb_N-fa_N)/(b-a).
+\] They are coprime integers: their odd numerators are coprime since a
+common prime would divide \(2a_N,2b_N\). Their product is
+\(P_{sN}/P_s\). Both have primitive divisors: in the relevant odd
+defective rows \(7,9,13,15\) of Table 2, the only even absolute first
+parameters are \(14,10\), neither twice an odd square. The allowed
+common factor \(i\) only changes the sign of that parameter. The
+primitive primes avoid \(P_s\) by the discriminant, and they are
+distinct by coprimality.
+
+In both cases the restricted quotient has at least two distinct new
+primes, whereas only \(q\) was possible. No condition on the parity of
+their multiplicities is used. This completes the proof.
+
+\section{Provenance and verification}\label{provenance-and-verification}
+
+The
+\href{https://hys-ops.github.io/riemann-proof-tools/candidate-root-certificate/}{candidate-root
+certificate} from the equal-power-sum investigation supplied a way of
+looking for this application: measure the part of a divisibility
+condition that a known factor has not absorbed, then compare it with the
+largest possible value. Here the same comparison occurs in the primitive
+Gaussian half-factor height estimates. The cuboid theorem is a written
+proof; it has not been formalized in Lean. The standalone Gaussian
+Square Barrier used in one case has a separate Lean verification record.
+The proof is not an enumeration of prime pairs or exponent bounds. AI
+tools assisted the exploration and exposition.
+
+\end{document}

@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No primitive perfect cuboid with body diagonal pᵉq</title>
+<meta name="description" content="A written proof excluding all primitive perfect cuboids with body diagonal p to the e times q, using Gaussian coordinates and two primitive divisors.">
+<link rel="stylesheet" href="https://ai-proof-research.noblemink64.chatgpt.site/paper-cards.css">
+<script defer src="https://ai-proof-research.noblemink64.chatgpt.site/paper-catalog.js"></script>
+<script defer src="https://ai-proof-research.noblemink64.chatgpt.site/paper-cards.js"></script>
+<style>
+:root{color-scheme:light;--ink:#222521;--muted:#4d564d;--rule:#bfc8bc;--green:#334e3d;--paper:#fbfaf5}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.04rem/1.67 Georgia,serif}
+main{width:min(100% - 2.2rem,47rem);margin:0 auto;padding:2.35rem 0 4rem;overflow-wrap:break-word}
+nav,.kicker,.opening-kicker,footer,.jump,.eq-name{font-family:system-ui,sans-serif}
+nav{font-size:.82rem;color:var(--muted)} a{color:#284735;text-decoration-thickness:.08em;text-underline-offset:.19em}
+a:focus-visible{outline:2px solid #365d44;outline-offset:3px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2.4rem,7.6vw,4rem);font-weight:500;margin:.16em 0 .28em;letter-spacing:-.042em}
+h2{font-size:clamp(1.55rem,4.8vw,2rem);font-weight:500;margin:0 0 .5rem}h3{font-size:1.25rem;margin:1.4rem 0 .48rem}
+p{margin:.55em 0 1em}.kicker{font-size:.77rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-top:1.68rem}
+.lede{font-size:clamp(1.09rem,3vw,1.28rem);max-width:41rem;line-height:1.55}
+section.content{border-top:1px solid var(--rule);margin-top:1.95rem;padding-top:1.1rem}
+.paper-opening-equation{margin:1.35rem 0 1rem;padding:clamp(.72rem,2.6vw,1.05rem);background:#f0f2e9;border:1px solid #829382;border-inline-start:3px solid #4a634e;container-type:inline-size}
+.opening-kicker{display:block;margin:0 0 .65rem;font-size:.84rem;color:var(--green)}
+.eq-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.55rem}
+.eq-cell{display:grid;place-content:center;text-align:center;background:#fdfcf7;border:1px solid var(--rule);min-width:0;padding:.6rem .35rem}
+.eq-name{font-size:.82rem;font-weight:650;color:var(--green);margin-bottom:.4rem}
+.opening-formula{font-size:clamp(1.02rem,3.8vw,1.48rem);line-height:1.35}.opening-formula math{font-size:inherit}
+.eq-symbol{place-self:center;font-size:1.35rem;color:var(--green)} .opening-caption{margin:.65rem 0 0;color:var(--muted);font-size:.94rem}
+.setup{font-size:1.13rem}.jump{font-size:.87rem;display:flex;gap:.45rem 1.2rem;flex-wrap:wrap;margin:1rem 0}
+.proof-steps{padding-inline-start:1.35rem}.proof-steps li{margin:.5rem 0}
+.proof-text{font-size:1rem}.proof-text li{margin:.44em 0}.proof-text pre{white-space:pre-wrap}.proof-text math[display="block"]{display:block;max-width:100%;overflow-x:auto;padding:.25rem 0}.proof-text .proof{margin:1rem 0}.proof-text .lemma{padding:.65rem .8rem;border-inline-start:2px solid var(--rule);background:#f4f4ec}
+footer{margin-top:2rem;font-size:.8rem;color:var(--muted)}
+@container(max-width:24rem){.eq-row{grid-template-columns:1fr;gap:.35rem}.eq-symbol{line-height:1}}
+</style>
+<style>.proof-text h1{font-size:1.65rem;letter-spacing:normal;margin-top:1.8rem}.paper-opening-equation .opening-formula{font-size:1.12rem}.proof-text math[display="block"]{display:block;overflow:auto;padding:.25rem 0}.proof-text h2{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1.85rem}summary{cursor:pointer;font-family:system-ui,sans-serif} @container(max-width:24rem){.eq-symbol{transform:rotate(90deg)}}</style>
+</head><body><main>
+<header><nav aria-label="Research path"><a href="https://ai-proof-research.noblemink64.chatgpt.site/#proofs">Research index</a> / Number theory</nav>
+<p class="kicker">Perfect cuboids · Written proof</p>
+<h1>No primitive perfect cuboid with body diagonal p<sup>e</sup>q</h1>
+<p class="lede">When a body diagonal has just two prime factors and one occurs only once, the cuboid equations are incompatible. The exclusion is uniform in the other exponent.</p>
+<section class="paper-opening-equation" id="key-result" aria-label="Exclusion of a body diagonal p to the e times q">
+<strong class="opening-kicker">Key result · distinct primes <i>p</i>, <i>q</i> and <i>e</i> ≥ 1</strong>
+<div class="eq-row">
+<div class="eq-cell"><span class="eq-name">Proposed body diagonal</span><div class="opening-formula"><math><mi>D</mi><mo>=</mo><msup><mi>p</mi><mi>e</mi></msup><mi>q</mi></math></div></div>
+<span class="eq-symbol" aria-label="implies">⇒</span>
+<div class="eq-cell"><span class="eq-name">Primitive perfect cuboids</span><div class="opening-formula"><math aria-label="Empty set"><mo>∅</mo></math></div></div>
+</div><p class="opening-caption">Primitive means the three integer edges have greatest common divisor 1.</p>
+</section>
+<nav class="jump" aria-label="Paper sections"><a href="Perfect_Cuboid_Diagonal_peq.pdf"><strong>Read the paper (PDF)</strong></a><a href="#proof">Full proof on this page</a></nav>
+</header>
+<section class="content"><h2>How the exclusion works</h2><p>Gaussian factorization turns the two even edges and their common face diagonal into three sine coordinates. If every term carries the second prime's phase, the equations force a square quotient. Otherwise that prime is the only possible new divisor of a quotient, but Lucas and Lehmer sequences force two.</p><p>The written cuboid proof is not Lean-formalized. The Gaussian Square Barrier it uses in one case is separately verified in Lean.</p></section>
+<details class="content" id="proof" open><summary>Full proof</summary><div class="proof-text">
+<p><strong>Abstract.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>
+are distinct rational primes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e\ge1</annotation></semantics></math>,
+no primitive perfect integer cuboid has body diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>e</mi></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">p^e q</annotation></semantics></math>.
+Three even lengths of a putative cuboid give a Pythagorean triple of
+normalized Gaussian sine coordinates. When every term carries the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-phase,
+an exact square quotient contradicts the Gaussian Square Barrier. In the
+other cases, a quotient could have at most one new prime divisor,
+whereas two Lucas or Lehmer carriers force at least two. No bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">p,q,e</annotation></semantics></math>
+is imposed.</p>
+<h1 data-number="1" id="statement-and-scope"><span
+class="header-section-number">1</span> Statement and scope</h1>
+<p><strong>Theorem.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>
+be distinct rational primes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e\ge1</annotation></semantics></math>.
+There is no positive primitive perfect integer cuboid with body diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mi>p</mi><mi>e</mi></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">D=p^e q</annotation></semantics></math>.
+Here “perfect” means that the three edges, three face diagonals, and the
+body diagonal are integers; “primitive” means that the three edges have
+greatest common divisor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p>
+<p>Korec’s <a href="https://dml.cz/handle/10338.dmlcz/132903">Theorem
+5.1</a> excludes prime powers and the product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math>;
+in particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e=1</annotation></semantics></math>
+is an old case. The <a
+href="https://amral.evemisslab.com/en/research-packages/perfect-cuboid-pitc/">AMRAL
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">p^2q</annotation></semantics></math>
+work</a> is a comparison for the next case. Its <a
+href="https://amral.evemisslab.com/en/research-packages/pc-gsc/PC_GSC_03_Conjugate_Repair_P3Q_81_Remaining_20261123/"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>3</mn></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">p^3q</annotation></semantics></math>
+report</a> explicitly gives a partial result. The present argument is
+uniform in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>;
+it does not assert literature priority for individual exponents. It does
+not treat arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>e</mi></msup><msup><mi>q</mi><mi>f</mi></msup></mrow><annotation encoding="application/x-tex">p^e q^f</annotation></semantics></math>
+or settle the perfect-cuboid problem.</p>
+<h1 data-number="2" id="gaussian-normalization"><span
+class="header-section-number">2</span> Gaussian normalization</h1>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>∣</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">2\mid D</annotation></semantics></math>,
+the three edge squares sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>4</mn></mrow></mrow><annotation encoding="application/x-tex">0\bmod 4</annotation></semantics></math>,
+so all edges are even. If a prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>≡</mo><mn>3</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>4</mn></mrow></mrow><annotation encoding="application/x-tex">\ell\equiv3\bmod4</annotation></semantics></math>
+divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+the equation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">X^2+Y^2=D^2</annotation></semantics></math>
+for each edge and its opposite face diagonal implies that all edges are
+divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>.
+Both are impossible. Exactly one edge is odd, since two odd edges would
+give a face diagonal square congruent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>4</mn></mrow></mrow><annotation encoding="application/x-tex">2\bmod4</annotation></semantics></math>.</p>
+<p>Choose Gaussian primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>,</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\pi,\rho</annotation></semantics></math>
+of norms
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>,
+each with odd real part and even imaginary part. Write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>π</mi><mi>/</mi><mover><mi>π</mi><mo accent="true">‾</mo></mover><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>α</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>/</mi><mover><mi>ρ</mi><mo accent="true">‾</mo></mover><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>β</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>U</mi><mo>=</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>P</mi><mi>j</mi></msub><mo>+</mo><mi>i</mi><msub><mi>A</mi><mi>j</mi></msub><mo>=</mo><msup><mi>π</mi><mrow><mn>2</mn><mi>j</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>C</mi><mo>+</mo><mi>i</mi><mi>B</mi><mo>=</mo><msup><mi>ρ</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ Z=\pi/\bar\pi=e^{i\alpha},\qquad W=\rho/\bar\rho=e^{i\beta},
+ \quad U=Z^2,\quad P_j+iA_j=\pi^{2j},\quad C+iB=\rho^2.
+</annotation></semantics></math> The two even edges and their common
+face diagonal are the even legs of three right triangles whose
+hypotenuse is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Factoring each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>+</mo><mi>i</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">X+iY</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is odd and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+is even, shows that the three normalized even lengths have the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mi>α</mi><mo>+</mo><mi>h</mi><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>e</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>h</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ |\sin(j\alpha+h\beta)|,\qquad 0\le j\le e,\quad h\in\{-1,0,1\}.
+</annotation></semantics></math> Indeed, the total exponents of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>,</mo><mover><mi>π</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\pi,\bar\pi</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>+</mo><mi>i</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">X+iY</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi></mrow><annotation encoding="application/x-tex">2e</annotation></semantics></math>,
+and those of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>,</mo><mover><mi>ρ</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\rho,\bar\rho</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+Division by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and conjugation give the stated exponents. The unit is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math>
+since the Gaussian products have odd real and even imaginary part.</p>
+<p>The unnormalized length is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-unit
+just when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">j=e</annotation></semantics></math>,
+and a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-unit
+just when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|h|=1</annotation></semantics></math>;
+at a split place the imaginary coordinate of a maximal term has exactly
+one surviving summand. At least two lengths are units for each prime. If
+both even edges were divisible by that prime, then so would be their
+common face and the odd edge. If just one even edge were divisible, the
+common face would be a unit. The three lengths are nonzero and distinct,
+since two equal legs would give an irrational face diagonal. The
+valuations at the split primes also show
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mi>j</mi></msup><msup><mi>W</mi><mi>h</mi></msup></mrow><annotation encoding="application/x-tex">Z^jW^h</annotation></semantics></math>
+is torsion only for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j=h=0</annotation></semantics></math>.</p>
+<p>The Gaussian coordinates of each power of a single chosen prime are
+coprime: a common rational prime divisor would divide its norm and would
+require both conjugate Gaussian primes. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi><mo>=</mo><msup><mi>π</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">a+ib=\pi^j</annotation></semantics></math>
+(or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ρ</mi><mi>j</mi></msup><annotation encoding="application/x-tex">\rho^j</annotation></semantics></math>),
+its odd half-factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a-b,a+b</annotation></semantics></math>
+are relatively prime, as are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>;
+their absolute magnitudes are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>π</mi><mi>j</mi></msup><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">&lt;\sqrt2\,|\pi^j|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>π</mi><mi>j</mi></msup><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">&lt;|\pi^j|</annotation></semantics></math>,
+respectively. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_j=(a-b)(a+b)</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|P_j|&gt;1</annotation></semantics></math>:
+if both odd factors had magnitude one, one Gaussian coordinate would
+vanish.</p>
+<p>We will use the following consequence of Fermat’s square-area
+theorem. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j&gt;0</annotation></semantics></math>
+is even,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math>
+is not an absolute square. Indeed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>P</mi><mrow><mi>j</mi><mi>/</mi><mn>2</mn></mrow><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>A</mi><mrow><mi>j</mi><mi>/</mi><mn>2</mn></mrow><mn>2</mn></msubsup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>8</mn></mrow></mrow><annotation encoding="application/x-tex">P_j=P_{j/2}^2-A_{j/2}^2\equiv1\bmod8</annotation></semantics></math>,
+since the imaginary coordinate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mi>j</mi></msup><annotation encoding="application/x-tex">\pi^{j}</annotation></semantics></math>
+is divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math>
+were an absolute square, it would therefore be a positive square. The
+three squares
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>,</mo><msubsup><mi>P</mi><mrow><mi>j</mi><mi>/</mi><mn>2</mn></mrow><mn>2</mn></msubsup><mo>,</mo><msup><mi>p</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">P_j,P_{j/2}^2,p^j</annotation></semantics></math>
+would then form an arithmetic progression with nonzero square difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>A</mi><mrow><mi>j</mi><mi>/</mi><mn>2</mn></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">A_{j/2}^2</annotation></semantics></math>,
+making a rational right triangle of nonzero square area. Also, for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|P_j|=q^2</annotation></semantics></math>
+forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>q</mi><mn>4</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|A_j|=(q^4-1)/2</annotation></semantics></math>,
+because the coprime half-factors have magnitudes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1,q^2</annotation></semantics></math>.</p>
+<h1 data-number="3" id="three-maximal-p-indices"><span
+class="header-section-number">3</span> Three maximal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-indices</h1>
+<p>Then the three angles are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>α</mi><mo>,</mo><mi>e</mi><mi>α</mi><mo>+</mo><mi>β</mi><mo>,</mo><mi>e</mi><mi>α</mi><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">e\alpha,e\alpha+\beta,e\alpha-\beta</annotation></semantics></math>.
+If the first is the hypotenuse, the squared-length equation, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=\sin(e\alpha)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>sin</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">y=\sin\beta</annotation></semantics></math>,
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ x^2=2y^2(2x^2-1).
+</annotation></semantics></math> The denominators are odd, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2x^2-1</annotation></semantics></math>
+is a two-adic unit. The two sides have different parity of their
+two-adic valuations. If a mixed angle is the hypotenuse, the difference
+of the two mixed squares gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>e</mi></msub><msup><mi>q</mi><mn>2</mn></msup><mo>=</mo><mi>±</mi><mn>4</mn><msub><mi>P</mi><mi>e</mi></msub><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">A_e q^2=\pm4P_e BC</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>,</mo><msub><mi>A</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">P_e,A_e</annotation></semantics></math>
+are coprime and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">B,C</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-units,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|P_e|=q^2</annotation></semantics></math>.
+This would give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>q</mi><mn>4</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|A_e|=(q^4-1)/2</annotation></semantics></math>,
+whereas the equation gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|A_e|=4|BC|\le2q^2</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">q\ge5</annotation></semantics></math>,
+this is impossible.</p>
+<p>Hence exactly two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-indices
+are maximal. There is at most one zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-index.
+Conjugating the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-phase
+or normalizing the sign of a zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-index
+gives precisely the following three cases: all terms carry the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-phase,
+the lower term does not, or one of the two high terms does not.</p>
+<h1 data-number="4" id="all-three-terms-carry-the-q-phase"><span
+class="header-section-number">4</span> All three terms carry the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-phase</h1>
+<p>The angles are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>α</mi><mo>±</mo><mi>β</mi><mo>,</mo><mi>k</mi><mi>α</mi><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">e\alpha\pm\beta,k\alpha+\beta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">0\le k&lt;e</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>e</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d=e-k</annotation></semantics></math>.
+If both high terms are legs, their squared sum equals the lower squared
+length and gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mspace width="0.167em"></mspace><mi>ℜ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mi>d</mi></msup><mi>ℜ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>π</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ P_{2e}\,\Re(\rho^4)=\big(p^d\Re(\pi^{2k}\rho^2)\big)^2 .
+</annotation></semantics></math> If a high term is the hypotenuse,
+subtract the high squared lengths to get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mspace width="0.167em"></mspace><mi>ℑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>±</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mi>d</mi></msup><mi>ℑ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>π</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ A_{2e}\,\Im(\rho^4)=\pm\big(p^d\Im(\pi^{2k}\rho^2)\big)^2 .
+</annotation></semantics></math> The sign is chosen by the position of
+the hypotenuse. These identities follow from the sum and difference
+formulas for the two squared sines.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>,
+the first identity becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>p</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_{2e}(C^2-B^2)=p^{2e}C^2</annotation></semantics></math>.
+Coprimality of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">C^2-B^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,
+and the fact that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">P_{2e}</annotation></semantics></math>
+is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-unit,
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>p</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|C^2-B^2|=p^{2e}</annotation></semantics></math>.
+It is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>8</mn></mrow></mrow><annotation encoding="application/x-tex">1\bmod8</annotation></semantics></math>,
+so it is positive;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup><mo>,</mo><msup><mi>C</mi><mn>2</mn></msup><mo>,</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">C^2-B^2,C^2,q^2</annotation></semantics></math>
+would again be three squares in arithmetic progression with nonzero
+square difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mn>2</mn></msup><annotation encoding="application/x-tex">B^2</annotation></semantics></math>.
+In the second identity, cancellation gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>A</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mi>C</mi><mi>B</mi><mo>=</mo><mi>±</mi><msup><mi>p</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup><msup><mi>B</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2A_{2e}CB=\pm p^{2e}B^2</annotation></semantics></math>,
+whence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>p</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|C|=p^{2e}</annotation></semantics></math>.
+The coprime half-factors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>p</mi><mrow><mn>4</mn><mi>e</mi></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>&gt;</mo><mn>2</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|B|=(p^{4e}-1)/2&gt;2p^{2e}</annotation></semantics></math>,
+but the identity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mn>2</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|B|=2|A_{2e}|&lt;2p^{2e}</annotation></semantics></math>.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>e</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>J</mi><mo>=</mo><mi>−</mi><mn>2</mn><mi>k</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>s</mi><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>J</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L=2e,\ J=-2k,\ s=\gcd(L,|J|)=2\gcd(e,k)</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>L</mi><mi>/</mi><mi>s</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=L/s&gt;1</annotation></semantics></math>.
+In the cosine and sine identities respectively take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>P</mi><mo>,</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">T=P,A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi=-1,1</annotation></semantics></math>;
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math>
+for the coordinate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ρ</mi><mn>4</mn></msup><annotation encoding="application/x-tex">\rho^4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>0</mn></msub><annotation encoding="application/x-tex">E_0</annotation></semantics></math>
+for the matching coordinate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><msup><mi>ρ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi^{2k}\rho^2</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msup><mi>U</mi><mi>k</mi></msup><msup><mi>W</mi><mn>2</mn></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>Y</mi><mo>=</mo><msup><mi>W</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">X=U^kW^2,\ Y=W^4</annotation></semantics></math>;
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msup><mi>U</mi><mi>J</mi></msup><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Y=U^JX^2</annotation></semantics></math>.
+At any prime away from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">2,p,q</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">X,Y,U</annotation></semantics></math>
+are units. The valuations of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>L</mi></msub><mo>,</mo><msub><mi>D</mi><mn>0</mn></msub><mo>,</mo><msub><mi>E</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_L,D_0,E_0</annotation></semantics></math>
+are those of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>L</mi></msup><mo>−</mo><mi>χ</mi><mo>,</mo><mi>Y</mi><mo>−</mo><mi>χ</mi><mo>,</mo><mi>X</mi><mo>−</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">U^L-\chi,Y-\chi,X-\chi</annotation></semantics></math>,
+respectively. This comes from dividing each Gaussian coordinate by its
+unit conjugate term. Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>,</mo><msub><mi>E</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D_0,E_0</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-units,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>L</mi></msub><annotation encoding="application/x-tex">T_L</annotation></semantics></math>
+is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-unit.</p>
+<p>If a prime outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">2,p,q</annotation></semantics></math>
+divides both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>L</mi></msub><mo>,</mo><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_L,D_0</annotation></semantics></math>,
+it divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>0</mn></msub><annotation encoding="application/x-tex">E_0</annotation></semantics></math>
+by the square identity. Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>L</mi></msup><mo>=</mo><msup><mi>U</mi><mi>J</mi></msup><mo>=</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">U^L=U^J=\chi</annotation></semantics></math>
+in its residue field. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi=1</annotation></semantics></math>,
+Bézout gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>s</mi></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">U^s=1</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi=-1</annotation></semantics></math>,
+both reduced exponents
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>s</mi><mo>,</mo><mi>J</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">L/s,J/s</annotation></semantics></math>
+must be odd or no such prime exists, by raising the two congruences to
+the opposite reduced exponents. When both are odd, the Bézout
+coefficients sum to an odd integer, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>s</mi></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">U^s=-1</annotation></semantics></math>.
+In the cosine case, unequal parity would therefore make
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>L</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|P_L|</annotation></semantics></math>
+a square, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>L</mi></msub><annotation encoding="application/x-tex">P_L</annotation></semantics></math>
+is an odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>-unit
+and its other valuations are even. This contradicts the even-index
+observation. In the sine case, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+were even then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub><mo>∣</mo><msub><mi>A</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">P_{L/2}\mid A_L</annotation></semantics></math>,
+but no prime outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">2,p,q</annotation></semantics></math>
+dividing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">P_{L/2}</annotation></semantics></math>
+could divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math>:
+a common prime would give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>s</mi></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">U^s=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">U^{L/2}=-1</annotation></semantics></math>,
+though
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∣</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s\mid L/2</annotation></semantics></math>.
+The odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>-unit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">P_{L/2}</annotation></semantics></math>
+would be an absolute square, again impossible since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L/2</annotation></semantics></math>
+are even. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is odd in both cases.</p>
+<p>The factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>s</mi></msub><annotation encoding="application/x-tex">T_s</annotation></semantics></math>
+divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>L</mi></msub><annotation encoding="application/x-tex">T_L</annotation></semantics></math>
+by the odd-index sum or difference factorization. At a prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>∤</mo><mn>2</mn><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\ell\nmid2pq</annotation></semantics></math>
+not dividing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>s</mi></msub><annotation encoding="application/x-tex">T_s</annotation></semantics></math>,
+the valuation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>L</mi></msub><annotation encoding="application/x-tex">T_L</annotation></semantics></math>
+is even by the preceding common-prime calculation. At a prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>∣</mo><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\ell\mid T_s</annotation></semantics></math>
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>ν</mi><mo>=</mo><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu=v_\ell(T_s)&gt;0,\ \nu=v_\ell(n)</annotation></semantics></math>.
+All valuations can be taken at a Gaussian place above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>,
+normalized by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_\ell(\ell)=1</annotation></semantics></math>.
+The lifting-the-exponent identity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>L</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi><mo>+</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">v_\ell(T_L)=\mu+\nu</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nu=0</annotation></semantics></math>,
+there is no remaining exponent in the quotient. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nu&gt;0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>∤</mo><mi>J</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\ell\nmid J/s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>U</mi><mi>J</mi></msup><mo>−</mo><mi>χ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">v_\ell(U^J-\chi)=\mu</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>−</mo><mi>χ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=v_\ell(D_0)=v_\ell(Y-\chi)</annotation></semantics></math>.
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≡</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">X\equiv\chi</annotation></semantics></math>
+at this place,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>v</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>χ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_\ell(X^2-1)=v_\ell(X-\chi)</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≠</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">z\ne\mu</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>−</mo><msup><mi>U</mi><mi>J</mi></msup><mo>=</mo><msup><mi>U</mi><mi>J</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y-U^J=U^J(X^2-1)</annotation></semantics></math>
+has valuation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(z,\mu)</annotation></semantics></math>.
+The square identity would imply
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><mi>ν</mi><mo>+</mo><mi>z</mi><mo>=</mo><mn>2</mn><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ \mu+\nu+z=2\min(z,\mu),
+</annotation></semantics></math> which is impossible. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">z=\mu</annotation></semantics></math>,
+and the same square identity makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+even. The quotient is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>-unit,
+and is odd: this is immediate in cosine, and in sine the odd-index
+quotient reduces to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow></mrow><annotation encoding="application/x-tex">1\bmod2</annotation></semantics></math>
+by the difference factorization. Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>T</mi><mi>L</mi></msub><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|T_L/T_s|</annotation></semantics></math>
+is an integer square, contradicting the <a
+href="https://hys-ops.github.io/riemann-proof-tools/gaussian-square-barrier/">Gaussian
+Square Barrier</a>.</p>
+<h1 data-number="5" id="the-lower-term-has-zero-q-index"><span
+class="header-section-number">5</span> The lower term has zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-index</h1>
+<p>The angles are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>α</mi><mo>±</mo><mi>β</mi><mo>,</mo><mi>k</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">e\alpha\pm\beta,k\alpha</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">0&lt;k&lt;e</annotation></semantics></math>;
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>e</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d=e-k</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=\gcd(e,k)</annotation></semantics></math>.
+The same sum and difference formulas now give
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><msup><mi>q</mi><mn>2</mn></msup><msubsup><mi>P</mi><mi>k</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mn>2</mn><msub><mi>A</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mi>C</mi><mi>B</mi><mo>=</mo><mi>±</mi><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><msup><mi>q</mi><mn>2</mn></msup><msubsup><mi>A</mi><mi>k</mi><mn>2</mn></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ P_{2e}(C^2-B^2)=p^{2d}q^2P_k^2,\qquad
+ 2A_{2e}CB=\pm p^{2d}q^2A_k^2 ,
+</annotation></semantics></math> in the two respective orientations, not
+simultaneously. Both bracket factors from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-units.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>∣</mo><msub><mi>T</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">q^2\mid T_{2e}</annotation></semantics></math>,
+and all other odd primes dividing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">T_{2e}</annotation></semantics></math>
+divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>k</mi></msub><annotation encoding="application/x-tex">T_k</annotation></semantics></math>.</p>
+<p>In the cosine orientation a common odd prime requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mrow><mn>2</mn><mi>e</mi></mrow></msup><mo>=</mo><msup><mi>U</mi><mi>k</mi></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">U^{2e}=U^k=-1</annotation></semantics></math>
+in its residue field. The two exponents must have the same two-adic
+valuation, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_2(k)=v_2(e)+1</annotation></semantics></math>;
+otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|P_{2e}|</annotation></semantics></math>
+would be a square, a contradiction. Now
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>e</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">N=e/g</annotation></semantics></math>
+is odd, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mi>/</mi><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_2(k/g)=1</annotation></semantics></math>.
+By Bézout the common odd primes divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mn>2</mn><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">P_{2g}</annotation></semantics></math>.
+Furthermore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo>∣</mo><msup><mi>C</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^{2d}\mid C^2-B^2</annotation></semantics></math>
+must divide one of the coprime odd factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>±</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">C\pm B</annotation></semantics></math>,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>q</mi></mrow><annotation encoding="application/x-tex">p^{2d}&lt;\sqrt2 q</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>∣</mo><msub><mi>P</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">q^2\mid P_{2e}</annotation></semantics></math>,
+its half-factors give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><msup><mi>p</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">q^2&lt;\sqrt2\,p^e</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mn>4</mn><mi>d</mi><mo>−</mo><mi>e</mi></mrow></msup><mo>&lt;</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">p^{4d-e}&lt;2\sqrt2&lt;5</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≥</mo><mn>4</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">e\ge4d</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N=5</annotation></semantics></math>,
+this forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d/g=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mi>g</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k/g=4</annotation></semantics></math>,
+contradicting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mi>/</mi><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_2(k/g)=1</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">N\ge7</annotation></semantics></math>.</p>
+<p>In the sine orientation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo>∣</mo><mn>2</mn><mi>C</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">p^{2d}\mid2CB</annotation></semantics></math>
+must divide one of the four coprime-at-odd-primes half-factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v,u-v,u+v</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\rho=u+iv</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><msup><mi>p</mi><mrow><mn>4</mn><mi>d</mi></mrow></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q&gt;p^{4d}/2</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_2(k)&lt;v_2(e)</annotation></semantics></math>,
+the odd factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>,</mo><msub><mi>P</mi><mrow><mi>e</mi><mi>/</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">P_e,P_{e/2}</annotation></semantics></math>
+are coprime to one another and to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>k</mi></msub><annotation encoding="application/x-tex">A_k</annotation></semantics></math>,
+by the different two-parts of the order of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+Each is a nonunit divisor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mn>2</mn><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">A_{2e}</annotation></semantics></math>,
+so both would need the single prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_2(k)=v_2(e)</annotation></semantics></math>,
+the same order argument makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>e</mi></msub><annotation encoding="application/x-tex">P_e</annotation></semantics></math>
+coprime to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>k</mi></msub><annotation encoding="application/x-tex">A_k</annotation></semantics></math>,
+so its only possible prime is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+But
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">e/g</annotation></semantics></math>
+is odd and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>P</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">P_g\mid P_e</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><msup><mi>p</mi><mi>g</mi></msup><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">1&lt;|P_g|&lt;p^g&lt;q</annotation></semantics></math>.
+Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_2(k)&gt;v_2(e)</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>e</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">N=e/g</annotation></semantics></math>
+is odd. The common odd primes now divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mn>2</mn><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">A_{2g}</annotation></semantics></math>
+by Bézout. The sine half-factors give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>&lt;</mo><msup><mi>p</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">q^2&lt;p^e</annotation></semantics></math>;
+combined with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><msup><mi>p</mi><mrow><mn>4</mn><mi>d</mi></mrow></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q&gt;p^{4d}/2</annotation></semantics></math>
+this implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≥</mo><mn>8</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">e\ge8d</annotation></semantics></math>.
+In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">N\ge9</annotation></semantics></math>.</p>
+<p>Thus in either orientation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mi>g</mi></mrow><annotation encoding="application/x-tex">s=2g</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">N\ge7</annotation></semantics></math>
+is odd, and every prime divisor of the integer quotient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>T</mi><mrow><mi>s</mi><mi>N</mi></mrow></msub><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|T_{sN}/T_s|</annotation></semantics></math>
+that does not divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>s</mi></msub><annotation encoding="application/x-tex">T_s</annotation></semantics></math>
+must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+The quotient is odd by the odd-index factorization.</p>
+<h1 data-number="6" id="one-high-term-has-zero-q-index"><span
+class="header-section-number">6</span> One high term has zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-index</h1>
+<p>The angles are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>α</mi><mo>,</mo><mi>e</mi><mi>α</mi><mo>+</mo><mi>β</mi><mo>,</mo><mi>k</mi><mi>α</mi><mo>±</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">e\alpha,e\alpha+\beta,k\alpha\pm\beta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">0\le k&lt;e</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>e</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d=e-k</annotation></semantics></math>.
+At the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-place
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+has a pole, multiply the squared-length equation by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Z</mi><mrow><mi>−</mi><mn>2</mn><mi>e</mi></mrow></msup><annotation encoding="application/x-tex">Z^{-2e}</annotation></semantics></math>
+and reduce modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">p^{2d}</annotation></semantics></math>.
+Only the leading terms from the two maximal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-indices
+survive, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>≡</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">W^2\equiv\pm1</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">p^{2d}</annotation></semantics></math>
+divides either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,
+and the half-factors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><msup><mi>p</mi><mrow><mn>4</mn><mi>d</mi></mrow></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q&gt;p^{4d}/2</annotation></semantics></math>.</p>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+to be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+for the same sign of the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-phases,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>+</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">e+k</annotation></semantics></math>
+for opposite signs, choosing the same sign when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>.
+The sum and difference formulas for the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-supported
+angles give
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>L</mi></msub><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mi>±</mi><msup><mi>q</mi><mn>2</mn></msup><msubsup><mi>T</mi><mi>e</mi><mn>2</mn></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ T_L D_0=\pm q^2T_e^2,
+</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">T=P</annotation></semantics></math>
+for an unsupported hypotenuse and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">T=A</annotation></semantics></math>
+for an unsupported leg. The factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math>
+is the corresponding Gaussian coordinate of the phase sum or difference
+that retains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>β</mi></mrow><annotation encoding="application/x-tex">2\beta</annotation></semantics></math>
+(up to conjugation). Its Gaussian numerator and conjugate have opposite
+behavior at the split
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-place,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∤</mo><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">q\nmid D_0</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>∣</mo><msub><mi>T</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">q^2\mid T_L</annotation></semantics></math>,
+and every other odd prime in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>L</mi></msub><annotation encoding="application/x-tex">T_L</annotation></semantics></math>
+divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>e</mi></msub><annotation encoding="application/x-tex">T_e</annotation></semantics></math>.
+The Gaussian half-factors give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><msup><mi>p</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">q^2&lt;\sqrt2\,p^{L/2}</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">L=d</annotation></semantics></math>
+this contradicts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><msup><mi>p</mi><mrow><mn>4</mn><mi>d</mi></mrow></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q&gt;p^{4d}/2</annotation></semantics></math>.
+So
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>e</mi><mo>+</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">L=e+k</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mn>16</mn><mi>d</mi><mo>−</mo><mi>L</mi></mrow></msup><mo>&lt;</mo><mn>32</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ p^{16d-L}&lt;32.
+</annotation></semantics></math> With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=\gcd(e,k)=\gcd(L,e)</annotation></semantics></math>,
+this implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>L</mi><mi>/</mi><mi>g</mi><mo>≥</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">N=L/g\ge14</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">p\ge5</annotation></semantics></math>.</p>
+<p>In cosine, unequal parity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>g</mi><mo>,</mo><mi>e</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">L/g,e/g</annotation></semantics></math>
+would make
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>,</mo><msub><mi>P</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">P_L,P_e</annotation></semantics></math>
+coprime, by the order of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+The integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>L</mi></msub><annotation encoding="application/x-tex">P_L</annotation></semantics></math>
+would have absolute value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mn>2</mn></msup><annotation encoding="application/x-tex">q^2</annotation></semantics></math>:
+it is an odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-unit
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+does not divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>e</mi></msub><annotation encoding="application/x-tex">T_e</annotation></semantics></math>
+in that coprime case, so the identity fixes its exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-valuation
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+Even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is impossible by Fermat. For odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+the nonunit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>P</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">P_g\mid P_L</annotation></semantics></math>
+has magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><msup><mi>p</mi><mi>g</mi></msup><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">&lt;p^g&lt;q</annotation></semantics></math>,
+impossible. Thus both reduced indices are odd, and the common primes
+divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>g</mi></msub><annotation encoding="application/x-tex">P_g</annotation></semantics></math>.</p>
+<p>In sine, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is even then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>v</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_2(L)&gt;v_2(e)</annotation></semantics></math>.
+The factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">P_{L/2}</annotation></semantics></math>
+would divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>L</mi></msub><annotation encoding="application/x-tex">A_L</annotation></semantics></math>
+but be coprime to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>e</mi></msub><annotation encoding="application/x-tex">A_e</annotation></semantics></math>,
+again by the two-part of the order of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+It is an odd nonunit, and the square identity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|P_{L/2}|=q^2</annotation></semantics></math>:
+all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-valuation
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>L</mi></msub><annotation encoding="application/x-tex">A_L</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∣</mo><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">q\mid P_{L/2}</annotation></semantics></math>,
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∤</mo><msub><mi>A</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">q\nmid A_e</annotation></semantics></math>.
+Moreover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∤</mo><msub><mi>A</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">q\nmid A_{L/2}</annotation></semantics></math>
+since the two Gaussian coordinates are coprime. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L/2</annotation></semantics></math>
+is even, Fermat contradicts this square. If it is odd,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∣</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g\mid L/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>g</mi></msub><mo>∣</mo><msub><mi>P</mi><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">P_g\mid P_{L/2}</annotation></semantics></math>
+is a nonunit of magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">&lt;q</annotation></semantics></math>,
+also impossible. Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is odd, and the common odd primes divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>g</mi></msub><annotation encoding="application/x-tex">A_g</annotation></semantics></math>.</p>
+<p>In both orientations we have the same prime-support restriction as
+before, here with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">s=g</annotation></semantics></math>
+and odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">N\ge15</annotation></semantics></math>:
+every prime in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>T</mi><mrow><mi>s</mi><mi>N</mi></mrow></msub><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|T_{sN}/T_s|</annotation></semantics></math>
+outside the divisors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>s</mi></msub><annotation encoding="application/x-tex">T_s</annotation></semantics></math>
+must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.</p>
+<h1 data-number="7" id="two-primitive-divisors-not-one"><span
+class="header-section-number">7</span> Two primitive divisors, not
+one</h1>
+<p>For any odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">N\ge7</annotation></semantics></math>
+in the last two cases, put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi><mo>=</mo><msup><mi>π</mi><mi>s</mi></msup></mrow><annotation encoding="application/x-tex">w=a+ib=\pi^s</annotation></semantics></math>.
+We use <a
+href="https://oskar-bordeaux.fr/handle/20.500.12278/166397">Bilu–Hanrot–Voutier,
+Theorems 1.4 and C and Tables 1–2</a>. The ratio of the conjugate terms
+in the pairs below is not torsion, by its nonzero valuation at a split
+prime. The indicated traces (or squared traces) and norms are relatively
+prime.</p>
+<p><strong>Sine.</strong> For the Lucas pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w,\bar w)</annotation></semantics></math>
+the sequence is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>w</mi><mi>j</mi></msup><mo>−</mo><msup><mover><mi>w</mi><mo accent="true">‾</mo></mover><mi>j</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U_j(w,\bar w)=(w^j-\bar w^j)/(w-\bar w)</annotation></semantics></math>;
+the integer trace is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>s</mi><mi>N</mi></mrow></msub><mi>/</mi><msub><mi>A</mi><mi>s</mi></msub><mo>=</mo><msub><mi>U</mi><mrow><mn>2</mn><mi>N</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>U</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_{sN}/A_s=U_{2N}(w,\bar w)/U_2(w,\bar w)</annotation></semantics></math>.
+The Lucas terms at indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">2N</annotation></semantics></math>
+both have primitive divisors. For indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">\le30</annotation></semantics></math>,
+the only relevant defective rows in Table 1 are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>13</mn><mo>,</mo><mn>18</mn><mo>,</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">7,13,18,30</annotation></semantics></math>,
+with trace of magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+not our even trace. The first primitive prime divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mn>2</mn><mi>N</mi></mrow></msub><annotation encoding="application/x-tex">U_{2N}</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>N</mi></msub><mo>∣</mo><msub><mi>U</mi><mrow><mn>2</mn><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">U_N\mid U_{2N}</annotation></semantics></math>;
+the second is different by primitivity at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">2N</annotation></semantics></math>.
+Both avoid the discriminant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-4b^2</annotation></semantics></math>
+and the earlier term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">U_2=2a</annotation></semantics></math>,
+hence both survive in the quotient and are outside the divisors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">A_s=2ab</annotation></semantics></math>.</p>
+<p><strong>Cosine.</strong> Use the two Lehmer pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ζ</mi><mo>±</mo></msub><mi>w</mi><mo>,</mo><msub><mover><mi>ζ</mi><mo accent="true">‾</mo></mover><mo>±</mo></msub><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\zeta_\pm w,\bar\zeta_\pm\bar w)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ζ</mi><mo>±</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>±</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\zeta_\pm=(1\pm i)/\sqrt2</annotation></semantics></math>.
+Their squared traces are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∓</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2(a\mp b)^2</annotation></semantics></math>,
+and their common product is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mi>s</mi></msup><annotation encoding="application/x-tex">p^s</annotation></semantics></math>;
+the discriminants are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><msubsup><mi>P</mi><mi>s</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">-4P_s^2</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>N</mi></msup><mo>=</mo><msub><mi>a</mi><mi>N</mi></msub><mo>+</mo><mi>i</mi><msub><mi>b</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">w^N=a_N+ib_N</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>π</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c=\sqrt2\cos(N\pi/4)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>π</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f=\sqrt2\sin(N\pi/4)</annotation></semantics></math>,
+both signs. Their odd-index terms are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><msub><mi>b</mi><mi>N</mi></msub><mo>+</mo><mi>f</mi><msub><mi>a</mi><mi>N</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><msub><mi>b</mi><mi>N</mi></msub><mo>−</mo><mi>f</mi><msub><mi>a</mi><mi>N</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ (cb_N+fa_N)/(b+a),\qquad (cb_N-fa_N)/(b-a).
+</annotation></semantics></math> They are coprime integers: their odd
+numerators are coprime since a common prime would divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>a</mi><mi>N</mi></msub><mo>,</mo><mn>2</mn><msub><mi>b</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">2a_N,2b_N</annotation></semantics></math>.
+Their product is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>s</mi><mi>N</mi></mrow></msub><mi>/</mi><msub><mi>P</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">P_{sN}/P_s</annotation></semantics></math>.
+Both have primitive divisors: in the relevant odd defective rows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>13</mn><mo>,</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">7,9,13,15</annotation></semantics></math>
+of Table 2, the only even absolute first parameters are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">14,10</annotation></semantics></math>,
+neither twice an odd square. The allowed common factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+only changes the sign of that parameter. The primitive primes avoid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>s</mi></msub><annotation encoding="application/x-tex">P_s</annotation></semantics></math>
+by the discriminant, and they are distinct by coprimality.</p>
+<p>In both cases the restricted quotient has at least two distinct new
+primes, whereas only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+was possible. No condition on the parity of their multiplicities is
+used. This completes the proof.</p>
+<h1 data-number="8" id="provenance-and-verification"><span
+class="header-section-number">8</span> Provenance and verification</h1>
+<p>The <a
+href="https://hys-ops.github.io/riemann-proof-tools/candidate-root-certificate/">candidate-root
+certificate</a> from the equal-power-sum investigation supplied a way of
+looking for this application: measure the part of a divisibility
+condition that a known factor has not absorbed, then compare it with the
+largest possible value. Here the same comparison occurs in the primitive
+Gaussian half-factor height estimates. The cuboid theorem is a written
+proof; it has not been formalized in Lean. The standalone Gaussian
+Square Barrier used in one case has a separate Lean verification record.
+The proof is not an enumeration of prime pairs or exponent bounds. AI
+tools assisted the exploration and exposition.</p>
+
+</div></details>
+<footer><a href="https://ai-proof-research.noblemink64.chatgpt.site/#proofs">Back to the research index</a></footer>
+</main></body></html>
