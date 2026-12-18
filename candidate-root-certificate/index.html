@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Certifying a candidate integer root</title>
-<meta name="description" content="A proof tool from the 11-term investigation: remove the part of a known modulus absorbed by known factors, then compare the remaining divisor with the size bound.">
+<title>Certifying Integer Roots with Congruences | Lean-Verified</title>
+<link rel="canonical" href="https://hys-ops.github.io/riemann-proof-tools/candidate-root-certificate/">
+<meta name="description" content="A Lean-checked test for candidate integer roots: remove known factors from a divisibility constraint, then compare the surviving modulus with a size bound.">
 <link rel="stylesheet" href="https://ai-proof-research.noblemink64.chatgpt.site/paper-cards.css">
 <script defer src="https://ai-proof-research.noblemink64.chatgpt.site/paper-catalog.js"></script>
 <script defer src="https://ai-proof-research.noblemink64.chatgpt.site/paper-cards.js"></script>
@@ -34,8 +35,8 @@ footer{margin-top:2rem;font-size:.8rem;color:var(--muted)}
 </head><body><main>
 <header><nav aria-label="Research path"><a href="https://ai-proof-research.noblemink64.chatgpt.site/#proofs">Research index</a> / Number theory</nav>
 <p class="kicker">Proof tool · Equal power sums</p>
-<h1>Certifying a candidate integer root</h1>
-<p class="lede">A known factor may consume part of a modulus. If the part left over is larger than the possible value of the remaining factor, the candidate must be a root.</p>
+<h1>Certifying integer roots with congruences</h1>
+<p class="lede">To certify an integer root of a polynomial after removing known factors, subtract their contribution to the divisibility constraint. If the remaining modulus exceeds a bound on the remaining factor’s value, that value must be zero.</p>
 <p class="setup">Let <i>F</i> = <i>AQ</i> in ℤ[<i>X</i>], let <i>x</i> be an integer, and suppose the positive integer <i>B</i> divides <i>F</i>(<i>x</i>).</p>
 <section class="paper-opening-equation" id="key-result" aria-label="Root test after removing the known factor">
 <strong class="opening-kicker">The root test</strong>
